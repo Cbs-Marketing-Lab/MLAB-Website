@@ -17,7 +17,7 @@ const shots = [
   { src: 'stock-workshop', alt: 'Students working on a case together', note: '' },
   { src: 'dinner', alt: 'Station Community Dinner with Bold Scandinavia and NoA', note: 'community dinner' },
   { src: 'listening', alt: 'A student listening to a case presentation', note: '' },
-  { src: 'team-collage', alt: 'MarketingLab board introductions on Instagram', note: 'the board, 2026' },
+  { src: 'team-board', alt: 'The MarketingLab board of six at CBS', note: 'the board, 2026' },
 ];
 const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergine)', 'var(--ink)'];
 ---
@@ -79,11 +79,14 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
       <h2 id="t-title" class="h2">Five teams</h2>
       <a class="btn" href={url('join/')}>Join one ↗</a>
     </div>
-    <ul class="stripes">
+    <ul class="wrap team-grid">
       {teamNames.map((name, i) => (
-        <li style={`--c:${stripe[i % stripe.length]}`} data-stripe>
-          <strong>{name}</strong>
-          <span>{teamLines[name] ?? ''}</span>
+        <li style={`--c:${stripe[i % stripe.length]}`} data-team>
+          <div class="t-pic"><img src={img(`team-${name.toLowerCase()}`)} alt={`The ${name} team`} loading="lazy" /></div>
+          <div class="t-cap">
+            <strong>{name}</strong>
+            <span>{teamLines[name] ?? ''}</span>
+          </div>
         </li>
       ))}
     </ul>
@@ -98,7 +101,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .big .n { color: var(--paper); }
   .sub { max-width: 34ch; font-size: clamp(18px, 1.5vw, 22px); margin: 28px 0 0; }
 
-  .cols { list-style: none; margin-top: clamp(50px, 6vw, 90px); padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
+  .cols { list-style: none; margin-top: clamp(50px, 6vw, 90px); padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
   .col:nth-child(even) { margin-top: clamp(30px, 4vw, 70px); }
   .pic { aspect-ratio: 3 / 4; overflow: hidden; background: var(--paper); margin-bottom: 14px; }
   .pic img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.3s ease, scale 0.4s ease; }
@@ -133,10 +136,15 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .teams { padding-bottom: clamp(80px, 10vw, 140px); }
   .t-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
   .t-head .h2 { margin: 0; }
-  .stripes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: clamp(380px, 46vw, 620px); }
-  .stripes li { background: var(--c); color: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; transform-origin: bottom; transition: flex 0.3s ease; }
-  .stripes strong { position: absolute; left: 24px; top: 24px; writing-mode: vertical-rl; rotate: 180deg; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5vw, 86px); line-height: 0.9; }
-  .stripes span { font-size: 16px; max-width: 18ch; }
+  .team-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+  .team-grid li { grid-column: span 2; display: flex; flex-direction: column; }
+  .team-grid li:nth-child(-n+2) { grid-column: span 3; }
+  .t-pic { aspect-ratio: 3 / 2; overflow: hidden; background: var(--c); }
+  .t-pic img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.3s ease, scale 0.4s ease; }
+  .team-grid li:hover .t-pic img { filter: none; scale: 1.03; }
+  .t-cap { flex: 1; background: var(--c); color: var(--paper); display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 18px 20px 20px; }
+  .t-cap strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 56px); line-height: 0.9; }
+  .t-cap span { font-size: 15px; max-width: 22ch; text-align: right; }
 
   @media (max-width: 900px) {
     .shots { row-gap: 40px; }
@@ -146,9 +154,10 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
     .s4 { display: none; }
     .col:nth-child(even) { margin-top: 40px; }
     .val-list li { grid-template-columns: 1fr; gap: 6px; }
-    .stripes { grid-template-columns: 1fr; height: auto; }
-    .stripes li { min-height: 120px; }
-    .stripes strong { position: static; writing-mode: horizontal-tb; rotate: 0deg; font-size: 44px; margin-bottom: 6px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .team-grid li, .team-grid li:nth-child(-n+2) { grid-column: auto; }
+    .t-cap { flex-direction: column; align-items: start; gap: 6px; }
+    .t-cap span { text-align: left; }
   }
 </style>
 
@@ -158,7 +167,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   if (!reduce) {
     gsap.from('[data-col] .pic', { clipPath: 'inset(100% 0 0 0)', duration: 1.1, stagger: 0.1, delay: 0.35, ease: 'power4.out' });
     gsap.to('.hero .col:nth-child(even)', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hero .cols', start: 'top 80%', end: 'bottom top', scrub: true } });
-    gsap.from('[data-stripe]', { scaleY: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.stripes', start: 'top 80%' } });
+    gsap.from('[data-team] .t-pic', { clipPath: 'inset(100% 0 0 0)', duration: 1, stagger: 0.08, ease: 'power4.out', scrollTrigger: { trigger: '.team-grid', start: 'top 80%' } });
   }
   allBasics();
 </script>

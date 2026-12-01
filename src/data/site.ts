@@ -59,13 +59,14 @@ export const nav = [
   { href: url('contact/'), label: 'say hi', note: "we don't bite", key: 'contact' },
 ];
 
-// Board: fill in names, photos (public/img/board-<key>.webp) and LinkedIn URLs when the board confirms.
+// Board: the six heads. Portraits from the 2026 photoshoot (public/img/head-<name>.webp).
 export const board: { key: string; role: string; name: string; photo?: string; linkedin?: string }[] = [
-  { key: 'president', role: 'President', name: 'Arshdip Kang', photo: 'board-president' },
-  { key: 'partnerships', role: 'VP & Head of Partnerships', name: 'Vanessa Begovic', photo: 'board-partnerships' },
-  { key: 'marketing', role: 'Head of Marketing', name: 'Neda Elze Stundzyte', photo: 'board-marketing' },
-  { key: 'operations', role: 'Head of Operations', name: 'Tuva Lagerdahl Bauer', photo: 'board-operations' },
-  { key: 'digital', role: 'Head of Digital', name: 'Eric Sjölin' },
+  { key: 'president', role: 'President', name: 'Arshdip Kang', photo: 'head-arshdip' },
+  { key: 'partnerships', role: 'VP & Head of Partnerships', name: 'Vanessa Begovic', photo: 'head-vanessa' },
+  { key: 'marketing', role: 'Head of Marketing', name: 'Neda Elze Stundzyte', photo: 'head-neda' },
+  { key: 'operations', role: 'Head of Operations', name: 'Tuva Lagerdahl Bauer', photo: 'head-tuva' },
+  { key: 'finance', role: 'Head of Finance', name: 'Nicola Moletta', photo: 'head-nicola' },
+  { key: 'digital', role: 'Head of Digital', name: 'Eric Sjölin', photo: 'head-eric' },
 ];
 
 // From the partnership brochure 2026/27
