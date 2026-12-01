@@ -5,7 +5,7 @@ import Logo from '../components/Logo.astro';
 import { img, socials, EMAIL } from '../data/site';
 const year = new Date().getFullYear();
 ---
-<Base page="contact" theme="ink" title="Contact | CBS MarketingLab" description="Get in touch with CBS MarketingLab at Copenhagen Business School. Email us, follow us on Instagram and LinkedIn, or sign up for the newsletter.">
+<Base page="contact" theme="ink" title="Contact | CBS MarketingLab" description="Get in touch with CBS MarketingLab at Copenhagen Business School. Email us or follow us on Instagram and LinkedIn.">
   <section class="wrap page-top head">
     <h1 class="page-title">
       <span class="line" data-split>Say hi.</span>
@@ -46,15 +46,13 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="wrap news" id="news">
-    <form class="newsletter" data-news>
-      <label class="news-title" for="nl">Get the good stuff first.</label>
-      <p class="hand">No spam, we're too busy.</p>
+    <div class="newsletter">
+      <p class="news-title">Get the good stuff first.</p>
+      <p class="hand">New events land on Instagram before anywhere else.</p>
       <div class="nl-row">
-        <input id="nl" name="email" type="email" required placeholder="you@student.cbs.dk" autocomplete="email" />
-        <button class="btn" type="submit">Lock it in</button>
+        <a class="btn" href={socials[0].href} target="_blank" rel="noopener">Follow {socials[0].handle} ↗</a>
       </div>
-      <p class="hand thanks">Opens your email app with a sign-up mail to us.</p>
-    </form>
+    </div>
   </section>
 
   <p class="wrap bottom">Made with too much coffee at Solbjerg Plads 3 · © {year} CBS MarketingLab</p>
@@ -108,7 +106,7 @@ const year = new Date().getFullYear();
   splitLines();
   allBasics();
   if (!reduce) {
-    gsap.from('[data-card]', { y: 200, rotation: -12, opacity: 0, duration: 1.1, delay: 0.3, ease: 'power3.out' });
+    gsap.from('[data-card]', { y: 80, rotation: -12, duration: 1.1, delay: 0.3, ease: 'power3.out' });
     gsap.from('.social-stamp', { scale: 2.2, opacity: 0, rotation: 30, duration: 0.5, stagger: 0.15, delay: 1, ease: 'power4.in' });
   }
   const msg = document.querySelector<HTMLFormElement>('[data-msg]')!;
@@ -116,11 +114,5 @@ const year = new Date().getFullYear();
     e.preventDefault();
     const d = new FormData(msg);
     location.href = `mailto:general.marketinglab@gmail.com?subject=${encodeURIComponent('Hi from ' + d.get('name'))}&body=${encodeURIComponent(String(d.get('msg')) + '\n\n' + d.get('name'))}`;
-  });
-  const news = document.querySelector<HTMLFormElement>('[data-news]')!;
-  news.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const mail = String(new FormData(news).get('email'));
-    location.href = `mailto:general.marketinglab@gmail.com?subject=${encodeURIComponent('Newsletter sign-up')}&body=${encodeURIComponent('Please add me to the newsletter: ' + mail)}`;
   });
 </script>

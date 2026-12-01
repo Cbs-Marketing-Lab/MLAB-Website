@@ -42,8 +42,8 @@ const eventSchema = past
           </>
         ) : (
           <>
-            <h2 id="next-title">Coming soon</h2>
-            <p class="hand">we're cooking something. free pizza (probably)</p>
+            <h2 id="next-title">In the oven</h2>
+            <p class="hand">we're cooking something. it lands on Instagram first</p>
             <a class="btn" href={socials[0].href} target="_blank" rel="noopener">Get notified on Instagram ↗</a>
           </>
         )}
@@ -66,7 +66,7 @@ const eventSchema = past
             <p class="poster-with">with {e.with}</p>
           </article>
         ))}
-        <div class="end hand"><Arrow dir="left" /> more photos<br />coming soon.</div>
+        <a class="end hand" href={socials[0].href} target="_blank" rel="noopener">the rest is<br />on Instagram ↗</a>
       </div>
     </div>
   </section>
@@ -123,7 +123,7 @@ const eventSchema = past
   splitLines();
   requestAnimationFrame(() => document.body.classList.add('is-loaded'));
   if (!reduce) {
-    gsap.from('[data-ticket]', { y: 80, rotation: 8, opacity: 0, duration: 1, delay: 0.6, ease: 'back.out(1.5)' });
+    gsap.from('[data-ticket]', { y: 40, rotation: 8, duration: 1, delay: 0.6, ease: 'back.out(1.5)' });
     const mm = gsap.matchMedia();
     mm.add('(min-width: 901px)', () => {
       const track = document.querySelector<HTMLElement>('[data-track]')!;

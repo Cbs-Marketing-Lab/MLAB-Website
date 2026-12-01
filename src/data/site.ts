@@ -32,21 +32,21 @@ export const past: Event[] = [
   { date: '2018', title: 'The Agency', with: 'Dziobak Larp Studios', place: 'CBS', photo: 'camera', tone: 'sage', blurb: 'A reality-fiction simulation of life inside a media agency. Yes, really.' },
 ];
 
-export const partners = ['Bold Scandinavia', 'NoA', "L'Oréal", 'Google x WeStart', 'DEPT', 'Nielsen', 'Arla', 'WeThink', 'FirstMind', 'Mimer', 'Female Invest'];
+export const partners = ['Bold Scandinavia', 'NoA', "L'Oréal", 'Google x WeStart', 'DEPT', 'Nielsen', 'Arla', 'Mimer', 'Female Invest'];
 
-export const perks = ['real company cases', 'new friends', 'a CV that pops', 'citizenship point', 'free coffee'];
+export const perks = ['real company cases', 'new friends', 'a CV that pops', 'citizenship point', 'a say from day one'];
 
 export const faq = [
   { q: 'Who can apply?', a: 'Any CBS student who cares about marketing. No experience needed, curiosity is.' },
   { q: 'When can I apply?', a: 'We recruit at the start of each semester. Follow @marketinglab so you don’t miss it.' },
   { q: 'How much time does it take?', a: 'A few hours a week, depending on your team. Exam season is respected.' },
-  { q: 'What do I get?', a: 'Hands-on cases with real companies, a network, a student citizenship point and friends for life (probably).' },
+  { q: 'What do I get?', a: 'Hands-on cases with real companies, a network, a student citizenship point and friends for life.' },
 ];
 
 export const nav = [
   { href: url(''), label: 'start', note: 'back to the top', key: 'home' },
   { href: url('about/'), label: 'who we are', note: 'the people & the plan', key: 'about' },
-  { href: url('events/'), label: 'events', note: 'free pizza (probably)', key: 'events' },
+  { href: url('events/'), label: 'events', note: "don't miss the next one", key: 'events' },
   { href: url('partners/'), label: 'partners', note: 'got a brief?', key: 'partners' },
   { href: url('join/'), label: 'join us', note: 'your CV called', key: 'join' },
   { href: url('contact/'), label: 'say hi', note: "we don't bite", key: 'contact' },

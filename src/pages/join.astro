@@ -6,7 +6,7 @@ import { perks, faq, EMAIL, img, url } from '../data/site';
 const steps = [
   { n: '1', title: 'Apply', text: 'Two minutes. Tell us who you are.' },
   { n: '2', title: 'Coffee chat', text: 'A relaxed talk with the team. No trick questions.' },
-  { n: '3', title: "You're in", text: 'Welcome to the lab. First meeting is on us.' },
+  { n: '3', title: "You're in", text: 'Welcome to the lab. Pick up your first brief.' },
 ];
 const teams = ['Partnerships', 'Operations', 'Marketing', 'Digital', 'Finance', 'Not sure yet'];
 const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
@@ -47,7 +47,7 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
   </section>
 
   <section id="apply" class="wrap apply" aria-labelledby="apply-title">
-    <figure class="apply-pol tape" aria-hidden="true"><img src={img('stock-students')} alt="" loading="lazy" /><figcaption class="hand">future you, probably</figcaption></figure>
+    <figure class="apply-pol tape" aria-hidden="true"><img src={img('stock-students')} alt="" loading="lazy" /><figcaption class="hand">future you</figcaption></figure>
     <div class="paper tape">
       <h2 id="apply-title" class="apply-title">Application</h2>
       <p class="hand apply-note">fill it in, hit send, we'll take it from there</p>
@@ -61,9 +61,9 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
             {teams.map((t) => <label class="chip"><input type="radio" name="team" value={t} /><span>{t}</span></label>)}
           </div>
         </fieldset>
-        <label class="wide"><span>Why MarketingLab? (be honest, be weird)</span><textarea name="why" rows="4" required></textarea></label>
+        <label class="wide"><span>Why MarketingLab? Be honest.</span><textarea name="why" rows="4" required></textarea></label>
         <button class="btn" type="submit">Send it ↗</button>
-        <p class="small">Opens your email app with your answers. A proper form is coming soon.</p>
+        <p class="small">Opens your email app with your answers filled in.</p>
       </form>
     </div>
   </section>

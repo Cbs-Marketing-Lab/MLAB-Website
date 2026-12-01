@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { img, url, partners, past, upcoming, socials, gcal, MEMBERS } from '../data/site';
+import { img, url, partners, past, upcoming, socials, gcal, MEMBERS, teams } from '../data/site';
 const next = upcoming[0];
 const latest = past[0];
 ---
@@ -26,9 +26,8 @@ const latest = past[0];
   <!-- PROOF: numbers + next event -->
   <section class="proof wrap" aria-label="MarketingLab in numbers">
     <dl class="nums">
-      <div><dd>3</dd><dt>event formats: cases, debates, talks</dt></div>
-      <div><dd><span data-count={MEMBERS}>0</span></dd><dt>members, five teams</dt></div>
-      <div><dd><span data-count={partners.length}>0</span></dd><dt>brands we've worked with</dt></div>
+      <div><dd><span data-count={MEMBERS}>{MEMBERS}</span></dd><dt>members</dt></div>
+      <div><dd><span data-count={teams.length}>{teams.length}</span></dd><dt>teams, from partnerships to digital</dt></div>
     </dl>
     <div class="next tape">
       <span class="hand next-tag">next up</span>
@@ -40,8 +39,8 @@ const latest = past[0];
         </>
       ) : (
         <>
-          <strong>Coming soon</strong>
-          <span>New events are announced on Instagram first.</span>
+          <strong>In the oven</strong>
+          <span>New events land on Instagram first.</span>
           <a class="btn" href={socials[0].href} target="_blank" rel="noopener">Follow @marketinglab ↗</a>
         </>
       )}
@@ -62,7 +61,6 @@ const latest = past[0];
   <!-- DOORS: one door per page, each in that page's style -->
   <section class="doors wrap" aria-labelledby="doors-title">
     <h2 id="doors-title" class="doors-title">Pick a door.</h2>
-    <p class="hand doors-note">(they're all good doors)</p>
     <div class="door-grid">
       <a class="door door-about" href={url('about/')}>
         <strong>Who we are</strong>
@@ -78,7 +76,7 @@ const latest = past[0];
       <a class="door door-partners" href={url('partners/')}>
         <strong>Partners</strong>
         <span class="door-line">For companies: the brands we've worked with and the ways to partner.</span>
-        <span class="stickers" aria-hidden="true"><i>Bold</i><i>L'Oréal</i><i>DEPT</i><i>+8</i></span>
+        <span class="stickers" aria-hidden="true"><i>Bold</i><i>L'Oréal</i><i>DEPT</i><i>+{partners.length - 3}</i></span>
         <span class="door-go">partner with us →</span>
       </a>
       <a class="door door-join" href={url('join/')}>
@@ -130,7 +128,7 @@ const latest = past[0];
 
   /* PROOF */
   .proof { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; padding-block: clamp(90px, 11vw, 150px) 0; }
-  .nums { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 32px; margin: 0; }
+  .nums { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; margin: 0; }
   .nums div { border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
   .nums dd { margin: 0; font-family: var(--f-display); font-size: clamp(56px, 6vw, 100px); line-height: 0.9; white-space: nowrap; }
   .nums div:nth-child(2) dd { color: var(--sage-dk); }
@@ -144,8 +142,7 @@ const latest = past[0];
 
   /* DOORS */
   .doors { padding-block: clamp(100px, 14vw, 180px); }
-  .doors-title { font-size: clamp(64px, 11vw, 180px); }
-  .doors-note { font-size: 30px; color: var(--sage-dk); margin: 4px 0 50px; rotate: -1.2deg; }
+  .doors-title { font-size: clamp(64px, 11vw, 180px); margin-bottom: 50px; }
   .door-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
   .door { position: relative; display: grid; gap: 14px; min-height: 380px; padding: 24px; text-decoration: none; transition: rotate 0.3s ease, translate 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 10px 24px rgba(32, 32, 32, 0.12); align-content: start; }
   .door strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 3.6vw, 58px); line-height: 0.92; }
@@ -185,11 +182,11 @@ const latest = past[0];
         movers.forEach((m) => { m.x(nx * m.depth); m.y(ny * m.depth * 0.6); });
       });
     }
-    tl.from('[data-drop]', { y: -260, rotation: () => gsap.utils.random(-25, 25), opacity: 0, duration: 0.9, stagger: 0.15, ease: 'back.out(1.4)' }, 0.8);
+    tl.from('[data-drop]', { y: -60, rotation: () => gsap.utils.random(-12, 12), duration: 0.9, stagger: 0.15, ease: 'back.out(1.4)' }, 0.8);
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.hero-word', { yPercent: 30, ease: 'none', scrollTrigger: st });
     gsap.to('.hero-pol', { yPercent: -30, ease: 'none', scrollTrigger: st });
-    gsap.from('.door', { y: 120, opacity: 0, rotation: () => gsap.utils.random(-12, 12), duration: 0.9, stagger: 0.12, ease: 'back.out(1.3)', scrollTrigger: { trigger: '.door-grid', start: 'top 80%' } });
+    gsap.from('.door', { y: 60, rotation: () => gsap.utils.random(-12, 12), duration: 0.9, stagger: 0.12, ease: 'back.out(1.3)', scrollTrigger: { trigger: '.door-grid', start: 'top 80%' } });
   }
   allBasics();
 </script>

@@ -1,10 +1,10 @@
 ---
-// PARTNERS: hero, logo tiles (hover fills with colour), numbers, how it works, formats, packages, CTA.
+// PARTNERS: hero, logo tiles (hover fills with colour), numbers, how it works, formats, partnership levels, CTA.
 // The "Your brand" tile opens a letter that folds into an envelope and flies off, then opens the visitor's mail app.
 import Base from '../layouts/Base.astro';
 import NextUp from '../components/NextUp.astro';
 import logoSvg from '../assets/logo.svg?raw';
-import { partners, img, PARTNER_EMAIL, MEMBERS, board, url } from '../data/site';
+import { partners, img, PARTNER_EMAIL, MEMBERS, teams, board, url } from '../data/site';
 const head = board.find((b) => b.key === 'partnerships')!;
 const subject = encodeURIComponent('Partnership with MarketingLab');
 const mail = `mailto:${PARTNER_EMAIL}?subject=${subject}`;
@@ -19,28 +19,20 @@ const fills = ['--sage', '--postit', '--mauve-lt', '--sage-lt', '--paper-2'];
 const wall = partners.map((name) => ({ name, file: logoFiles[name], note: name === 'Google x WeStart' ? 'x WeStart' : '' }));
 
 const steps = [
-  { n: '01', title: 'Tell us the goal', text: 'Recruiting, brand awareness or a real problem you want fresh eyes on. A short call is enough.' },
-  { n: '02', title: 'We build the concept', text: 'We come back with a format, a date and a plan to fill the room, built around your goal.' },
-  { n: '03', title: 'Meet the room', text: 'You run the session with motivated CBS marketing students. We handle promotion, venue and photos.' },
+  { title: 'Tell us the goal', text: 'Recruiting, brand awareness or a real problem you want fresh eyes on. A short call is enough.' },
+  { title: 'We build the concept', text: 'We come back with a format, a date and a plan to fill the room, built around your goal.' },
+  { title: 'Meet the room', text: 'You run the session with motivated CBS marketing students. We handle promotion, venue and photos.' },
 ];
 const formats = [
   { title: 'Case work', tag: 'Insight', text: 'A live brief from your brand. Student teams develop concepts and pitch them back to you.', role: 'set the brief, coach, judge', photo: 'stock-workshop' },
   { title: 'Panel debates', tag: 'Thought leadership', text: 'Moderated debates on the questions the industry is still arguing about.', role: 'take a seat on the panel', photo: 'stock-talk' },
   { title: 'Speaker events', tag: 'Visibility', text: 'One speaker, one story: a campaign, a rebrand or a career. Then Q&A and networking.', role: 'tell the story, meet the room', photo: 'event-bold-talk' },
 ];
-const rows = [
-  { label: 'Co-branded event', v: [true, true, true] },
-  { label: 'Speaking or panel slot', v: [true, true, true] },
-  { label: 'Event photography', v: [true, true, true] },
-  { label: 'Logo on posters and promotion', v: ['That event', 'All semester', 'All year'] },
-  { label: 'Mention at all our events', v: [false, true, true] },
-  { label: 'Flagship event in your name', v: [false, false, true] },
-  { label: 'First pick of dates and formats', v: [false, false, true] },
-];
+// Partnership levels as in the brochure 2026/27. The fee is always discussed case by case.
 const tiers = [
-  { span: 'One event', name: 'Event' },
-  { span: 'One semester', name: 'Semester' },
-  { span: 'Full year', name: 'Main partner' },
+  { span: 'one event', name: 'Event partner', text: 'One event, built around your goal.' },
+  { span: 'one semester', name: 'Semester partner', text: 'A semester of events with us.' },
+  { span: 'the full year', name: 'Main partner', text: 'A full year. Only one per year.' },
 ];
 ---
 <Base page="partners" theme="paper" title="Partner with CBS students | CBS MarketingLab" description="Partner with CBS MarketingLab: run a case, join a panel debate or host a speaker event for marketing students at Copenhagen Business School.">
@@ -49,7 +41,6 @@ const tiers = [
   <section class="page-top hero" aria-labelledby="h-title">
     <div class="wrap hero-grid">
       <div>
-        <p class="mono kicker">For brands and agencies</p>
         <h1 id="h-title" class="title">
           <span class="line" data-split>Your brief.</span>
           <span class="line" data-split>Our room full</span>
@@ -73,7 +64,6 @@ const tiers = [
     <div class="wrap">
       <div class="wall-head">
         <h2 id="w-title" class="h2">Brands that took a chance on us</h2>
-        <p class="hand aside">(and liked it)</p>
       </div>
       <ul class="tiles">
         {wall.map((p, i) => (
@@ -94,9 +84,8 @@ const tiers = [
   <!-- NUMBERS STRIP -->
   <section class="strip" aria-label="MarketingLab in numbers">
     <dl class="wrap numbers">
-      <div><dd>{MEMBERS}</dd><dt>active members in five teams</dt></div>
-      <div><dd>{partners.length}</dd><dt>brands we've worked with</dt></div>
-      <div><dd>3</dd><dt>event formats to choose from</dt></div>
+      <div><dd>{MEMBERS}</dd><dt>CBS students in the lab</dt></div>
+      <div><dd>{teams.length}</dd><dt>teams, from partnerships to digital</dt></div>
     </dl>
   </section>
 
@@ -107,7 +96,6 @@ const tiers = [
       <ol class="steps">
         {steps.map((s, i) => (
           <li class={`step s${i}`}>
-            <span class="step-n">{s.n}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </li>
@@ -125,8 +113,8 @@ const tiers = [
           <li class="fmt">
             <div class="fmt-img"><img src={img(f.photo)} alt="" loading="lazy" /></div>
             <div class="fmt-body">
-              <span class="hand tag">{f.tag}</span>
               <h3>{f.title}</h3>
+              <span class="hand tag">for {f.tag.toLowerCase()}</span>
               <p>{f.text}</p>
               <p class="role mono">Your role: {f.role}</p>
             </div>
@@ -140,29 +128,16 @@ const tiers = [
   <section id="packages" class="pk-sec" aria-labelledby="pk-title">
     <div class="wrap">
       <h2 id="pk-title" class="h2">Ways to partner</h2>
-      <div class="table-wrap">
-        <table class="pk-table">
-          <thead>
-            <tr>
-              <th scope="col"><span class="visually-hidden">What's included</span></th>
-              {tiers.map((t, i) => <th scope="col" class={i === 2 ? 'main' : ''}><span class="hand">{t.span}</span><strong>{t.name}</strong></th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr>
-                <th scope="row">{r.label}</th>
-                {r.v.map((v, i) => (
-                  <td class={i === 2 ? 'main' : ''}>
-                    {v === true ? <span class="yes" aria-label="Included">●</span> : v === false ? <span class="no" aria-label="Not included">–</span> : <span class="txt">{v}</span>}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="fee">Every partnership includes a fee that depends on the format and is always open to discussion.</p>
+      <ul class="tiers">
+        {tiers.map((t, i) => (
+          <li class={i === 2 ? 'main' : ''}>
+            <span class="hand">{t.span}</span>
+            <strong>{t.name}</strong>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="fee">The fee is always discussed case by case. Tell us what you have in mind.</p>
     </div>
   </section>
 
@@ -218,7 +193,6 @@ const tiers = [
 
 <style>
   .h2 { font-size: clamp(44px, 5.4vw, 88px); }
-  .kicker { margin-bottom: 18px; color: var(--mauve); }
 
   /* hero */
   .hero { padding-block: clamp(30px, 5vw, 70px) clamp(60px, 8vw, 110px); overflow: hidden; }
@@ -235,7 +209,6 @@ const tiers = [
   /* logo wall */
   .wall-sec { padding-block: clamp(70px, 9vw, 120px); background: var(--sage-xl); border-block: 2px solid var(--ink); }
   .wall-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; }
-  .aside { font-size: clamp(36px, 3.8vw, 58px); color: var(--mauve); rotate: -2deg; }
   /* soft tiles: white rounded squares, 1px border, no shadow; logos always in their own colours */
   .tiles { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
   .tiles li { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: clamp(16px, 2vw, 28px); background: #fff; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: clamp(16px, 1.6vw, 24px); transition: border-color 1s ease, translate 1s ease; }
@@ -309,7 +282,7 @@ const tiers = [
 
   /* numbers */
   .strip { background: var(--ink); color: var(--paper); padding-block: clamp(40px, 5vw, 64px); }
-  .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 0; }
+  .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 0; }
   .numbers dd { margin: 0; font-family: var(--f-display); font-size: clamp(64px, 8vw, 128px); line-height: 0.85; color: var(--sage); }
   .numbers dt { margin-top: 8px; font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
   .numbers div { display: flex; flex-direction: column; }
@@ -321,7 +294,6 @@ const tiers = [
   .step { position: relative; padding: 28px 26px 32px; background: var(--postit); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); }
   .step.s0 { rotate: -1.6deg; } .step.s1 { rotate: 1deg; background: var(--sage-lt); } .step.s2 { rotate: -0.6deg; background: var(--mauve-lt); }
   .step::before { content: ''; position: absolute; top: -12px; left: 50%; width: 80px; height: 24px; translate: -50% 0; rotate: 2deg; background: var(--tape); }
-  .step-n { font-family: var(--f-mono); font-size: 14px; letter-spacing: 0.1em; }
   .step h3 { font-size: clamp(32px, 3vw, 46px); margin: 10px 0 12px; }
   @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
 
@@ -341,21 +313,15 @@ const tiers = [
 
   /* packages */
   .pk-sec { padding-block: clamp(80px, 10vw, 140px); background: var(--mauve-lt); border-top: 2px solid var(--ink); }
-  .table-wrap { overflow-x: auto; margin-top: clamp(36px, 5vw, 60px); }
-  .pk-table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--paper); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
-  .pk-table { table-layout: fixed; }
-  .pk-table thead th:first-child { width: 34%; }
-  .pk-table th, .pk-table td { padding: 16px 20px; border-bottom: 1.5px solid rgba(0, 0, 0, 0.15); text-align: center; }
-  .pk-table tbody th { text-align: left; font-weight: 400; }
-  .pk-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--ink); padding-top: 24px; }
-  .pk-table thead .hand { display: block; font-size: 28px; color: var(--mauve); }
-  .pk-table thead strong { display: block; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(28px, 2.6vw, 40px); line-height: 0.95; }
-  .pk-table .main { background: var(--ink); color: var(--paper); }
-  .pk-table thead .main .hand { color: var(--sage); }
-  .yes { color: var(--sage-dk); font-size: 20px; }
-  .main .yes { color: var(--sage); }
-  .no { opacity: 0.35; }
-  .txt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tiers { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+  .tiers li { padding: 28px 24px 32px; display: grid; gap: 8px; align-content: start; }
+  .tiers li + li { border-left: 2px solid var(--ink); }
+  .tiers .hand { font-size: 28px; color: var(--mauve); line-height: 1; }
+  .tiers strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3vw, 48px); line-height: 0.95; }
+  .tiers p { margin: 0; font-size: 17px; }
+  .tiers .main { background: var(--ink); color: var(--paper); }
+  .tiers .main .hand { color: var(--sage); }
+  @media (max-width: 800px) { .tiers { grid-template-columns: 1fr; } .tiers li + li { border-left: 0; border-top: 2px solid var(--ink); } }
   .fee { max-width: 62ch; margin-top: 34px; font-size: 17px; }
 
   /* cta */
@@ -396,9 +362,7 @@ const tiers = [
     });
   }
   if (!reduce) {
-    gsap.from('.tiles li', { opacity: 0, y: 14, duration: 0.6, stagger: 0.04, ease: 'power2.out', scrollTrigger: { trigger: '.tiles', start: 'top 85%' } });
-    gsap.from('.step', { y: 60, rotation: (i) => [-8, 6, -5][i], opacity: 0, duration: 0.8, stagger: 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
-    gsap.from('.fmt', { y: 50, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.formats', start: 'top 85%' } });
+    gsap.from('.step', { y: 40, rotation: (i) => [-8, 6, -5][i], duration: 0.8, stagger: 0.12, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
   }
   // ---- letter: open from the tile, fold into an envelope, seal it, fly it to the corner, then open the mail app ----
   const dlg = document.querySelector<HTMLDialogElement>('.letter-dlg')!;

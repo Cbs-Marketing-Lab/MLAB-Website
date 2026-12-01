@@ -1,5 +1,5 @@
 ---
-import { base, url, nav, img } from '../data/site';
+import { base, url, nav, img, upcoming } from '../data/site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 const { current = 'home' } = Astro.props as { current?: string };
@@ -38,7 +38,7 @@ const links = nav.filter((l) => l.key !== 'home');
   <div class="wb-ticket tape" aria-hidden="true">
     <span class="mono">admit one ✶</span>
     <strong>Next event</strong>
-    <span class="mono">TBA · stay tuned</span>
+    <span class="mono">{upcoming[0] ? `${upcoming[0].date} · ${upcoming[0].place}` : 'in the oven'}</span>
   </div>
 </div>
 

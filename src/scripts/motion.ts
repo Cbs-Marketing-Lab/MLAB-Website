@@ -6,13 +6,12 @@ gsap.registerPlugin(ScrollTrigger);
 export { gsap, ScrollTrigger };
 export const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Lines marked [data-split] slide up one by one. */
+/** Wraps [data-split] lines. Text is never animated in: it is simply there. */
 export function splitLines(tl = gsap.timeline()) {
   const lines = document.querySelectorAll<HTMLElement>('[data-split]');
   lines.forEach((line) => {
     line.innerHTML = `<span style="display:inline-block">${line.innerHTML}</span>`;
   });
-  if (!reduce) tl.from('[data-split] > span', { yPercent: 110, duration: 1, stagger: 0.12, ease: 'power4.out' }, 0);
   return tl;
 }
 

@@ -9,7 +9,7 @@ const teamLines: Record<string, string> = {
   Operations: 'Makes every event happen.',
   Marketing: 'Makes the posters you stop for.',
   Digital: 'Builds the site you’re on.',
-  Finance: 'Keeps the lab (and the pizza) paid for.',
+  Finance: 'Keeps the lab running and the receipts in order.',
 };
 const shots = [
   { src: 'event-bold-talk', alt: 'AI in marketing talk with Bold Scandinavia at Station', note: 'AI in marketing, Oct 2026' },
@@ -65,7 +65,6 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
     <ol class="val-list">
       {values.map((v, i) => (
         <li>
-          <span class="vn">0{i + 1}</span>
           <strong>{v.title}</strong>
           <span class="vt">{v.text}</span>
         </li>
@@ -122,9 +121,8 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .h2 { font-size: clamp(48px, 7vw, 110px); margin: 0 0 36px; }
   .vals { padding-block: clamp(80px, 10vw, 140px); }
   .val-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .val-list li { display: grid; grid-template-columns: 80px minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
+  .val-list li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
   .val-list li:hover { background: var(--sage-lt); padding-inline: 18px; }
-  .vn { font-family: var(--f-display); font-size: 28px; color: var(--mauve); }
   .val-list strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 4vw, 64px); line-height: 1; }
   .vt { font-size: 18px; }
 
@@ -141,8 +139,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
     .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .s4 { display: none; }
     .col:nth-child(even) { margin-top: 40px; }
-    .val-list li { grid-template-columns: 48px 1fr; }
-    .vt { grid-column: 2; }
+    .val-list li { grid-template-columns: 1fr; gap: 8px; }
     .stripes { grid-template-columns: 1fr; height: auto; }
     .stripes li { min-height: 120px; }
     .stripes strong { position: static; writing-mode: horizontal-tb; rotate: 0deg; font-size: 44px; margin-bottom: 6px; }
