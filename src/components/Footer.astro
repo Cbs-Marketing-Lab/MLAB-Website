@@ -1,5 +1,5 @@
 ---
-import { url, EMAIL, PARTNER_EMAIL, socials, DOMAIN } from '../data/site';
+import { url, DOMAIN_EMAIL, CVR, PARTNER_EMAIL, socials } from '../data/site';
 import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 const subject = encodeURIComponent('Partnership with MarketingLab');
@@ -34,8 +34,8 @@ const subject = encodeURIComponent('Partnership with MarketingLab');
   <div class="wrap bottom">
     <Logo size={34} />
     <span>c/o CBS Students, Solbjerg Plads 3, 2000 Frederiksberg</span>
-    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    <span>{DOMAIN}</span>
+    <a href={`mailto:${DOMAIN_EMAIL}`}>{DOMAIN_EMAIL}</a>
+    <span>Non-profit association · CVR {CVR}</span>
     <span class="copy">© {year} CBS Marketing Lab</span>
   </div>
 </footer>
