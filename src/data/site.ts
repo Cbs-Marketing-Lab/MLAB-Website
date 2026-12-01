@@ -10,6 +10,8 @@ export const DOMAIN = 'cbsmarketinglab.com';
 export const SITE_URL = `https://${DOMAIN}`;
 
 export const EMAIL = 'general.marketinglab@gmail.com';
+export const DOMAIN_EMAIL = 'digital@cbsmarketinglab.com';
+export const CVR = '46430336';
 export const PARTNER_EMAIL = 'marketinglab.partnerships@gmail.com';
 
 export const socials = [
