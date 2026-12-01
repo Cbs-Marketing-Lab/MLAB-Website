@@ -17,9 +17,9 @@ const steps = [
   { title: 'Meet the room', text: 'You run the session with motivated CBS marketing students. We handle promotion, venue and photos.' },
 ];
 const formats = [
-  { title: 'Case work', tag: 'Insight', text: 'A live brief from your brand. Student teams develop concepts and pitch them back to you.', role: 'set the brief, coach, judge', photo: 'stock-workshop' },
-  { title: 'Panel debates', tag: 'Thought leadership', text: 'Moderated debates on the questions the industry is still arguing about.', role: 'take a seat on the panel', photo: 'stock-talk' },
-  { title: 'Speaker events', tag: 'Visibility', text: 'One speaker, one story: a campaign, a rebrand or a career. Then Q&A and networking.', role: 'tell the story, meet the room', photo: 'event-bold-talk' },
+  { title: 'Case work', tag: 'Insight', text: 'A live brief from your brand. Student teams develop concepts and pitch them back to you.', role: 'set the brief, coach, judge' },
+  { title: 'Panel debates', tag: 'Thought leadership', text: 'Moderated debates on the questions the industry is still arguing about.', role: 'take a seat on the panel' },
+  { title: 'Speaker events', tag: 'Visibility', text: "Tell a room of CBS students about something you've worked on. Afterwards there's time for questions and a chat, maybe even food.", role: 'tell the story, meet the room' },
 ];
 // Partnership levels as in the brochure 2026/27. The fee is always discussed case by case.
 const tiers = [
@@ -91,7 +91,6 @@ const tiers = [
               <p class="role"><span class="hand">your role:</span> {f.role}</p>
             </div>
             <span class="hand tag">for {f.tag.toLowerCase()}</span>
-            <div class="fmt-img" aria-hidden="true"><img src={img(f.photo)} alt="" loading="lazy" /></div>
           </li>
         ))}
       </ul>
@@ -235,20 +234,17 @@ const tiers = [
   /* formats */
   .formats-sec { padding-block: clamp(50px, 6vw, 80px) clamp(80px, 10vw, 140px); }
   .formats { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; border-top: 2px solid var(--ink); }
-  .fmt { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 170px; gap: clamp(20px, 3vw, 44px); align-items: center; padding: 28px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
-  .fmt:hover { background: var(--postit); padding-inline: 18px; }
+  .fmt { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 170px; gap: clamp(20px, 3vw, 44px); align-items: center; padding: 28px 0; border-bottom: 2px solid var(--ink); }
+  /* hover colour is a layer behind the row that reaches a little past its edges, so the text never moves or rewraps */
+  .fmt::before { content: ''; position: absolute; inset: 0 -16px; z-index: -1; background: var(--postit); opacity: 0; transition: opacity 0.35s ease; }
+  .fmt:hover::before { opacity: 1; }
   .fmt h3 { font-size: clamp(44px, 5.6vw, 92px); line-height: 0.92; }
   .fmt-body { display: grid; gap: 10px; }
   .fmt-body p { margin: 0; font-size: 17px; }
   .role { font-size: 15px; color: var(--ink-soft); }
   .role .hand { font-size: 26px; color: var(--mauve); }
   .tag { font-size: clamp(28px, 2.4vw, 36px); color: var(--mauve); rotate: -4deg; text-align: center; }
-  .fmt-img { position: absolute; right: -6px; top: 50%; width: 200px; aspect-ratio: 4 / 3; translate: 0 -50%; rotate: 3deg; background: #fff; padding: 8px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); opacity: 0; scale: 0.85; pointer-events: none; transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.34, 1.4, 0.5, 1); z-index: 2; }
-  .fmt-img img { width: 100%; height: 100%; object-fit: cover; }
-  .fmt:hover .fmt-img { opacity: 1; scale: 1; }
-  .tag { transition: opacity 0.2s ease; }
-  .fmt:hover .tag { opacity: 0; }
-  @media (max-width: 900px) { .fmt { grid-template-columns: 1fr; gap: 10px; } .tag { text-align: left; } .fmt-img { display: none; } }
+  @media (max-width: 900px) { .fmt { grid-template-columns: 1fr; gap: 10px; } .tag { text-align: left; } }
 
   /* packages */
   .pk-sec { padding-block: clamp(80px, 10vw, 140px); background: var(--mauve-lt); border-top: 2px solid var(--ink); }

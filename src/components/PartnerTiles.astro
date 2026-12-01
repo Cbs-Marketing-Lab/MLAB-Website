@@ -47,7 +47,10 @@ const wall = partners.map((name) => ({ name, file: partnerLogos[name], note: nam
 
   .tiles .add { background: transparent; border: 1px dashed rgba(0, 0, 0, 0.3); }
   .tiles .add:hover { border-color: var(--mauve); background: #fff; }
-  .add a { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: #7a4f4e; }
+  /* the link covers the whole tile, so anywhere on it is clickable */
+  .tiles .add { padding: 0; }
+  .add a { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; border-radius: inherit; text-decoration: none; color: #7a4f4e; }
+  .add a:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
   .plus { font-size: clamp(30px, 3vw, 44px); line-height: 1; }
   .add .mono { font-size: 12px; text-align: center; }
 
