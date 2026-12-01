@@ -1,7 +1,6 @@
 ---
 // JOIN: whiteboard after a brainstorm. Marker words, sticky notes, a checklist that ticks itself.
 import Base from '../layouts/Base.astro';
-import NextUp from '../components/NextUp.astro';
 import { perks, faq, EMAIL, img, url } from '../data/site';
 const steps = [
   { n: '1', title: 'Apply', text: 'Two minutes. Tell us who you are.' },
@@ -79,7 +78,6 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
       ))}
     </div>
   </section>
-  <NextUp href={url('contact/')} label="Say hi" note="still curious?" />
 </Base>
 
 <style>

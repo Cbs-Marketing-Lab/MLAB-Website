@@ -2,7 +2,6 @@
 // PARTNERS: hero, logo tiles (hover fills with colour), how it works, formats, partnership levels, CTA.
 // The "Your brand" tile opens a letter that folds into an envelope and flies off, then opens the visitor's mail app.
 import Base from '../layouts/Base.astro';
-import NextUp from '../components/NextUp.astro';
 import PartnerTiles from '../components/PartnerTiles.astro';
 import logoSvg from '../assets/logo.svg?raw';
 import { partners, img, PARTNER_EMAIL, board, url } from '../data/site';
@@ -161,7 +160,6 @@ const tiers = [
     </div>
   </dialog>
 
-  <NextUp href={url('join/')} label="Join us" note="for students" />
 </Base>
 
 <style>
@@ -260,7 +258,7 @@ const tiers = [
   .fee { max-width: 62ch; margin-top: 34px; font-size: 17px; }
 
   /* cta */
-  .cta-sec { padding-block: clamp(80px, 10vw, 140px); background: var(--sage); }
+  .cta-sec { padding-block: clamp(80px, 10vw, 140px); background: var(--sage); border-bottom: 2px solid var(--ink); }
   .cta-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
   .cta-title { font-size: clamp(72px, 12vw, 200px); line-height: 0.85; }
   .note-card { background: var(--paper); padding: 30px 30px 34px; rotate: 1.4deg; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); display: grid; gap: 22px; justify-items: start; }

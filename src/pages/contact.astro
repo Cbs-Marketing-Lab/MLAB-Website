@@ -45,15 +45,6 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="wrap news" id="news">
-    <div class="newsletter">
-      <p class="news-title">Get the good stuff first.</p>
-      <p class="hand">New events land on Instagram before anywhere else.</p>
-      <div class="nl-row">
-        <a class="btn" href={socials[0].href} target="_blank" rel="noopener">Follow {socials[0].handle} ↗</a>
-      </div>
-    </div>
-  </section>
 
   <p class="wrap bottom">Made with too much coffee at Solbjerg Plads 3 · © {year} CBS MarketingLab</p>
 </Base>
@@ -83,13 +74,6 @@ const year = new Date().getFullYear();
   .social-stamp:hover { rotate: -1.2deg; scale: 1.05; }
   .social-stamp.st1 { background: var(--mauve); rotate: -2deg; }
   .social-stamp strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; }
-  .news { padding-block: 40px 80px; }
-  .newsletter { display: grid; gap: 8px; max-width: 760px; }
-  .news-title { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(40px, 5vw, 76px); line-height: 0.95; }
-  .newsletter .hand { font-size: 26px; color: var(--sage); }
-  .nl-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
-  .nl-row input { flex: 1 1 260px; font-family: var(--f-body); font-size: 18px; line-height: normal; height: auto; padding: 14px 16px; border: 2px solid var(--paper); background: transparent; color: var(--paper); }
-  .nl-row .btn { background: var(--sage); color: var(--ink); border-color: var(--sage); box-shadow: 5px 5px 0 var(--mauve); }
   .bottom { padding-bottom: 30px; font-size: 11px; color: rgba(252, 248, 240, 0.6); }
   @media (max-width: 900px) {
     .desk, .postcard { grid-template-columns: 1fr; }
