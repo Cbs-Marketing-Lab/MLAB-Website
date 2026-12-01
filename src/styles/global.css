@@ -1,0 +1,139 @@
+@import '@fontsource/squada-one/400.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import '@fontsource/allison/400.css';
+
+/* Brand tokens from CBS_Marketing_Lab_Brand_Guidelines.pdf (Nov 2026) */
+:root {
+  --sage: #91bda6;      /* Seafoam Green */
+  --sage-lt: #c2dace;
+  --sage-xl: #eef5f1;
+  --sage-dk: #4f7a64;   /* derived, for small text on cream (not in guidelines) */
+  --paper: #fffcf4;     /* Cream White */
+  --paper-2: #f0e8e8;
+  --ink: #000000;       /* Pure Black */
+  --ink-soft: #3d3a38;
+  --mauve: #9e6b6a;     /* Mauve */
+  --mauve-lt: #ddcbca;
+  --moss: #999b24;      /* secondary: Moss Green */
+  --aubergine: #50054d; /* secondary: Aubergine */
+  --postit: #e2e39a;    /* light moss, for notes */
+  --tape: rgba(232, 222, 196, 0.85);
+
+  /* Squada One = display, Helvetica World = body, Anca Coder -> Space Mono stand-in, The Artist Script -> Allison stand-in */
+  --f-display: 'Squada One', 'Arial Narrow', sans-serif;
+  --f-body: 'Helvetica World', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f-mono: 'Space Mono', ui-monospace, monospace;
+  --f-hand: 'Allison', 'Segoe Script', cursive;
+
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --gutter: clamp(16px, 4vw, 48px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
+
+.mono { font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.hand { font-family: var(--f-hand); font-size-adjust: 0.4; line-height: 1.05; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: var(--gutter); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* tape */
+.tape { position: relative; }
+.tape::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  z-index: 3;
+}
+
+/* brutalist button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover { background: var(--sage-dk); border-color: var(--sage-dk); color: var(--paper); }
+.btn:focus:not(:focus-visible) { outline: none; }
+.btn:focus-visible { outline: 3px solid var(--postit); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* chapter: background colour changes the whole room */
+.chapter { position: relative; padding-block: clamp(80px, 12vw, 160px); }
+.chapter-tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  border: 1.5px solid currentColor;
+  padding: 4px 10px;
+  margin-bottom: 28px;
+}
+.big {
+  font-size: clamp(56px, 10vw, 168px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Page themes: each page has its own room */
+body.theme-paper { --bg: var(--paper); --fg: var(--ink); }
+body.theme-sage { --bg: var(--sage); --fg: var(--ink); }
+body.theme-mauve { --bg: var(--mauve); --fg: var(--ink); }
+body.theme-ink { --bg: var(--ink); --fg: var(--paper); }
+body.theme-mist { --bg: var(--sage-xl); --fg: var(--ink); }
+body.theme-board { --bg: #f7f7f2; --fg: var(--ink); background-image: radial-gradient(rgba(32, 32, 32, 0.06) 1px, transparent 1px); background-size: 22px 22px; }
+body { background-color: var(--bg); color: var(--fg); }
+
+.page-top { padding-top: clamp(120px, 16vh, 170px); }
+.lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 52ch; }
+.page-title { font-size: clamp(72px, 15vw, 240px); line-height: 0.84; }
+.page-title .line { display: block; overflow: hidden; }
+
+
+.site-header .logo .ml-logo { box-shadow: 0 0 0 1.5px var(--ink); }
