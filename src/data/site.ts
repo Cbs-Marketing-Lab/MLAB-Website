@@ -32,6 +32,11 @@ export const past: Event[] = [
   { date: '2018', title: 'The Agency', with: 'Dziobak Larp Studios', place: 'CBS', photo: 'camera', tone: 'sage', blurb: 'A reality-fiction simulation of life inside a media agency. Yes, really.' },
 ];
 
+// Logo files in public/img/partners/<file>.svg. Partners without a file show as a wordmark.
+export const partnerLogos: Record<string, string> = {
+  NoA: 'noa', "L'Oréal": 'loreal', 'Google x WeStart': 'google', DEPT: 'dept',
+  Nielsen: 'nielsen', Arla: 'arla', Mimer: 'mimer', 'Female Invest': 'female-invest',
+};
 export const partners = ['Bold Scandinavia', 'NoA', "L'Oréal", 'Google x WeStart', 'DEPT', 'Nielsen', 'Arla', 'Mimer', 'Female Invest'];
 
 export const perks = ['real company cases', 'new friends', 'a CV that pops', 'citizenship point', 'a say from day one'];

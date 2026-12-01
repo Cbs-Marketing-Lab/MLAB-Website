@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { img, url, partners, past, upcoming, socials, gcal, MEMBERS, teams } from '../data/site';
+import { img, url, partners, partnerLogos, past, upcoming, socials, gcal, MEMBERS, teams } from '../data/site';
 const next = upcoming[0];
 const latest = past[0];
 ---
@@ -47,12 +47,18 @@ const latest = past[0];
     </div>
   </section>
 
-  <!-- PARTNERS: rolling tape -->
+  <!-- PARTNERS: rolling tape of logos (wordmark where we have no file yet) -->
   <div role="region" class="strip" aria-label="Brands we've worked with">
     <p class="strip-label hand">worked with</p>
     <div class="strip-window" aria-hidden="true">
       <div class="strip-track">
-        {[...partners, ...partners].map((p) => <span>{p}</span>)}
+        {[...partners, ...partners].map((p) => (
+          <span class="strip-item">
+            {partnerLogos[p]
+              ? <img src={url(`img/partners/${partnerLogos[p]}.svg`)} alt="" class={`strip-logo sl-${partnerLogos[p]}`} />
+              : <span class="strip-word">{p}</span>}
+          </span>
+        ))}
       </div>
     </div>
     <ul class="visually-hidden">{partners.map((p) => <li>{p}</li>)}</ul>
@@ -76,7 +82,10 @@ const latest = past[0];
       <a class="door door-partners" href={url('partners/')}>
         <strong>Partners</strong>
         <span class="door-line">For companies: the brands we've worked with and the ways to partner.</span>
-        <span class="stickers" aria-hidden="true"><i>Bold</i><i>L'Oréal</i><i>DEPT</i><i>+{partners.length - 3}</i></span>
+        <span class="stickers" aria-hidden="true">
+          {['loreal', 'google', 'dept'].map((f) => <i class="logo-sticker"><img src={url(`img/partners/${f}.svg`)} alt="" class={`ls-${f}`} /></i>)}
+          <i>+{partners.length - 3}</i>
+        </span>
         <span class="door-go">partner with us →</span>
       </a>
       <a class="door door-join" href={url('join/')}>
@@ -113,17 +122,21 @@ const latest = past[0];
     .hero-pol { display: none; }
   }
 
-  /* PARTNER STRIP */
-  .strip { position: relative; display: flex; align-items: center; gap: 22px; height: 76px; padding: 0 var(--gutter); margin-top: clamp(60px, 8vw, 110px); border-block: 1.5px solid var(--ink); color: var(--ink); }
+  /* PARTNER STRIP: logos in their own colours, sliding */
+  .strip { position: relative; display: flex; align-items: center; gap: 22px; height: 86px; padding: 0 var(--gutter); margin-top: clamp(60px, 8vw, 110px); border-block: 1.5px solid var(--ink); color: var(--ink); }
   .strip-label { flex: none; font-size: clamp(24px, 2.2vw, 32px); color: var(--sage-dk); padding-left: 3%; line-height: 1; }
   .strip-window { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .strip-track { display: flex; width: max-content; animation: strip 40s linear infinite; }
+  .strip-track { display: flex; align-items: center; width: max-content; animation: strip 45s linear infinite; }
   .strip:hover .strip-track { animation-play-state: paused; }
-  .strip-track span { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(26px, 2.6vw, 40px); line-height: 1; padding-inline: 26px; white-space: nowrap; position: relative; }
-  .strip-track span::after { content: '✶'; position: absolute; right: -10px; top: 50%; font-family: var(--f-body); font-size: 0.55em; color: var(--mauve); translate: 0 -50%; }
-  .strip-track span:nth-child(3n+2) { color: var(--sage-dk); }
+  .strip-item { display: flex; align-items: center; height: 56px; padding-inline: clamp(26px, 3vw, 44px); position: relative; }
+  .strip-item::after { content: '✶'; position: absolute; right: -6px; top: 50%; font-size: 14px; color: var(--mauve); translate: 0 -50%; }
+  .strip-logo { height: clamp(22px, 2vw, 30px); width: auto; max-width: 170px; }
+  .sl-dept, .sl-arla { height: clamp(38px, 3.4vw, 50px); }
+  .sl-mimer { filter: brightness(0); } /* the file is white-only */
+  .strip-word { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(22px, 2vw, 30px); line-height: 1; white-space: nowrap; }
   @keyframes strip { to { translate: -50% 0; } }
   @media (max-width: 560px) { .strip-label { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } .strip-window { overflow-x: auto; } }
 
 
   /* PROOF */
@@ -160,7 +173,12 @@ const latest = past[0];
   .stickers { display: flex; flex-wrap: wrap; gap: 8px; }
   .stickers i { font-style: normal; font-family: var(--f-display); text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 3px solid #fff; background: var(--paper); box-shadow: 0 10px 24px rgba(32, 32, 32, 0.12); }
   .stickers i:nth-child(2) { background: var(--postit); rotate: 2deg; }
-  .stickers i:nth-child(3) { background: var(--ink); color: var(--paper); rotate: -2deg; }
+  .stickers i:nth-child(3) { rotate: -2deg; }
+  .stickers i.logo-sticker { display: grid; place-items: center; height: 40px; padding: 0 14px; background: #fff; }
+  .logo-sticker img { height: 14px; width: auto; }
+  .logo-sticker .ls-google { height: 17px; }
+  .logo-sticker .ls-dept { height: 24px; }
+  .stickers i:last-child { display: grid; place-items: center; height: 40px; background: var(--ink); color: var(--paper); rotate: 3deg; }
   .door-join { background: #fff repeating-linear-gradient(transparent 0 31px, var(--sage-xl) 31px 32px); rotate: 1.8deg; margin-top: 20px; border-left: 2px solid var(--mauve-lt); }
   .door-hand { font-size: 36px; line-height: 1; }
   .door-list { font-size: 26px; line-height: 32px; }

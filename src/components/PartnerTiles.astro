@@ -1,0 +1,86 @@
+---
+// Partner logo tiles on /partners/ (the start page has a sliding strip of the same logos).
+// Logos always in full colour. Hover: colour floods in from where the cursor enters, the logo lifts,
+// the name is written underneath and the tile tilts toward the cursor.
+// The last tile is a call to action; with `letter` it opens the letter dialog on /partners/.
+import { partners, partnerLogos, url } from '../data/site';
+interface Props { add: { href: string; label: string; letter?: boolean } }
+const { add } = Astro.props;
+const fills = ['--sage', '--postit', '--mauve-lt', '--sage-lt', '--paper-2'];
+const wall = partners.map((name) => ({ name, file: partnerLogos[name], note: name === 'Google x WeStart' ? 'x WeStart' : '' }));
+---
+<ul class="tiles">
+  {wall.map((p, i) => (
+    <li class="tile" style={`--fill: var(${fills[i % fills.length]});`}>
+      <span class="fill" aria-hidden="true"></span>
+      <span class={`hand tile-name${p.name.length > 12 ? ' long' : ''}`} aria-hidden="true">{p.name}</span>
+      {p.file
+        ? <img src={url(`img/partners/${p.file}.svg`)} alt={p.name} class={`logo logo-${p.file}`} loading="lazy" />
+        : <span class="word">{p.name}</span>}
+      {p.note && <span class="note mono">{p.note}</span>}
+    </li>
+  ))}
+  <li class="add"><a href={add.href} data-letter={add.letter ? '' : undefined}><span class="plus" aria-hidden="true">+</span><span class="mono">{add.label}</span></a></li>
+</ul>
+
+<style>
+  .tiles { list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+  .tiles li { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: clamp(16px, 2vw, 28px); background: #fff; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: clamp(16px, 1.6vw, 24px); transition: border-color 1s ease, translate 1s ease; }
+
+  .tile { overflow: hidden; transform-style: preserve-3d; will-change: transform; }
+  .tile > .logo, .tile > .word, .tile > .note { position: relative; z-index: 1; }
+  .fill { position: absolute; inset: 0; background: var(--fill); clip-path: circle(0% at var(--x, 50%) var(--y, 50%)); transition: clip-path 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tile:hover .fill { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+  .tile:hover { border-color: var(--ink); }
+  .tile .logo, .tile .word { transition: scale 1.2s cubic-bezier(0.34, 1.3, 0.5, 1), translate 1.2s cubic-bezier(0.34, 1.3, 0.5, 1); }
+  .tile:hover .logo, .tile:hover .word { scale: 1.08; translate: 0 -8px; }
+  .tile-name { position: absolute; z-index: 1; left: 0; right: 0; bottom: 7%; text-align: center; font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--ink); opacity: 0; translate: 0 10px; rotate: -3deg; transition: opacity 0.8s ease 0.35s, translate 1.1s cubic-bezier(0.34, 1.3, 0.5, 1) 0.35s; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 8px; }
+  .tile:hover .tile-name { opacity: 1; translate: 0 0; }
+  .tile-name.long { font-size: clamp(16px, 1.45vw, 24px); }
+
+  .logo { width: 100%; height: clamp(22px, 2.2vw, 34px); object-fit: contain; }
+  .logo-dept, .logo-arla { height: clamp(40px, 4vw, 60px); }
+  .logo-mimer { filter: brightness(0); } /* the file is white-only */
+  .word { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(16px, 1.5vw, 22px); line-height: 0.95; text-align: center; color: var(--ink); }
+  .note { position: absolute !important; bottom: 12%; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--ink-soft); transition: opacity 0.2s ease; }
+  .tile:hover .note { opacity: 0; }
+
+  .tiles .add { background: transparent; border: 1px dashed rgba(0, 0, 0, 0.3); }
+  .tiles .add:hover { border-color: var(--mauve); background: #fff; }
+  .add a { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: var(--mauve); }
+  .plus { font-size: clamp(30px, 3vw, 44px); line-height: 1; }
+  .add .mono { font-size: 11px; text-align: center; }
+
+  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .note, .tile-name { display: none; } }
+</style>
+
+<script>
+  import { gsap, reduce } from '../scripts/motion';
+  document.querySelectorAll<HTMLElement>('.tiles').forEach((list) => {
+    const tiles = list.querySelectorAll<HTMLElement>('.tile');
+    // colour fill starts where the cursor enters the tile
+    tiles.forEach((t) => {
+      t.addEventListener('pointerenter', (e) => {
+        const r = t.getBoundingClientRect();
+        t.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
+        t.style.setProperty('--y', `${((e.clientY - r.top) / r.height) * 100}%`);
+      });
+    });
+    if (reduce) return;
+    // tilt toward the cursor while hovering, settle back on leave (mouse and trackpad only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      tiles.forEach((t) => {
+        gsap.set(t, { transformPerspective: 600 });
+        const rx = gsap.quickTo(t, 'rotationX', { duration: 1.5, ease: 'power2.out' });
+        const ry = gsap.quickTo(t, 'rotationY', { duration: 1.5, ease: 'power2.out' });
+        t.addEventListener('pointermove', (e) => {
+          const r = t.getBoundingClientRect();
+          ry(((e.clientX - r.left) / r.width - 0.5) * 10);
+          rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
+        });
+        t.addEventListener('pointerleave', () => { rx(0); ry(0); });
+      });
+    }
+  });
+</script>
