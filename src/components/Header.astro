@@ -27,7 +27,7 @@ const links = nav.filter((l) => l.key !== 'home');
           <a href={l.href} data-menu-link aria-current={l.key === current ? 'page' : undefined}>
             <span class="wb-word">{l.label}</span>
             <svg class="wb-circle" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M18 62 C 14 22, 120 8, 210 14 C 290 20, 296 70, 250 92 C 190 112, 60 108, 26 84 C 6 70, 20 40, 60 30" />
+              <path pathLength="1" d="M18 62 C 14 22, 120 8, 210 14 C 290 20, 296 70, 250 92 C 190 112, 60 108, 26 84 C 6 70, 20 40, 60 30" />
             </svg>
           </a>
           <span class="wb-note hand" aria-hidden="true"><Arrow dir="left" />{l.note}</span>
@@ -99,6 +99,8 @@ const links = nav.filter((l) => l.key !== 'home');
     transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1);
   }
   .whiteboard.is-open { clip-path: circle(150% at calc(100% - 60px) 50px); }
+  /* once the reveal is done, drop the clip so hovering doesn't repaint a clipped full-screen layer */
+  .whiteboard.is-open.is-settled { clip-path: none; }
   .wb-close { position: absolute; top: 24px; right: var(--gutter); background: none; border: 1.5px solid var(--ink); padding: 8px 12px; cursor: pointer; color: var(--ink); }
   .wb-scribble { position: absolute; top: 28px; left: var(--gutter); font-size: 22px; color: var(--mauve); rotate: -1.8deg; }
   .whiteboard ul { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(4px, 1.5vh, 18px); }
@@ -107,8 +109,9 @@ const links = nav.filter((l) => l.key !== 'home');
   .whiteboard li:nth-child(even) { padding-left: clamp(20px, 8vw, 120px); }
   .whiteboard li a { position: relative; text-decoration: none; color: var(--aubergine); }
   .wb-word { font-family: var(--f-hand); font-size-adjust: 0.4; line-height: 1.05; font-size: clamp(46px, 8.4vw, 104px); line-height: 1.05; padding-inline: 0.12em; }
-  .wb-circle { position: absolute; left: -16%; top: -18%; width: 132%; height: 150%; fill: none; stroke: var(--mauve); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 0.5s ease; pointer-events: none; }
-  .whiteboard li a:hover .wb-circle, .whiteboard li a:focus-visible .wb-circle { stroke-dashoffset: 0; }
+  /* fallback box; the script below redraws each loop around the word's actual ink */
+  .wb-circle { position: absolute; left: -16%; top: -18%; width: 132%; height: 150%; overflow: visible; fill: none; stroke: var(--mauve); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0.18s ease-in; pointer-events: none; }
+  .whiteboard li a:hover .wb-circle, .whiteboard li a:focus-visible .wb-circle { stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s cubic-bezier(0.35, 0.3, 0.2, 1); }
   .whiteboard li.is-current .wb-circle { stroke-dashoffset: 0; stroke: var(--sage-dk); }
   .wb-note { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(20px, 2.4vw, 28px); color: var(--ink-soft); line-height: 1; }
   .wb-ticket {
@@ -128,6 +131,10 @@ const links = nav.filter((l) => l.key !== 'home');
     .join { font-size: 22px; padding: 2px 10px 8px; }
     .postit { width: 70px; height: 60px; font-size: 20px; }
     .wb-ticket { position: static; margin-top: 40px; justify-self: start; width: max-content; }
+    /* room for the hover loop left of the words, and keep the scribble clear of the close button */
+    .whiteboard ul { padding-left: 16px; }
+    .whiteboard li { row-gap: 12px; }
+    .wb-scribble { font-size: 18px; max-width: calc(100% - 150px); }
   }
 </style>
 
@@ -145,14 +152,132 @@ const links = nav.filter((l) => l.key !== 'home');
     lastY = y;
   }, { passive: true });
 
+  // Draw each hover loop around the word's real ink. Allison's swashes sit far outside its
+  // em box, so we render the word to a canvas, find the inked pixels, and size a hand-drawn
+  // superellipse around them.
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const fitCircle = (a: HTMLElement, idx: number) => {
+    const word = a.querySelector<HTMLElement>('.wb-word');
+    const svg = a.querySelector<SVGSVGElement>('.wb-circle');
+    const path = svg?.querySelector('path');
+    const text = word?.textContent ?? '';
+    if (!word || !svg || !path || !text) return;
+    const range = document.createRange();
+    range.selectNodeContents(word);
+    const rects = range.getClientRects();
+    if (rects.length !== 1) return; // wrapped onto two lines: keep the fallback loop
+    const tr = rects[0];
+    const ar = a.getBoundingClientRect();
+    const fam = getComputedStyle(word).fontFamily;
+
+    // used font size (font-size-adjust changes it), taken from the rendered width
+    ctx.font = `100px ${fam}`;
+    const size = (100 * tr.width) / ctx.measureText(text).width;
+    ctx.font = `${size}px ${fam}`;
+    const m = ctx.measureText(text);
+    const x0 = Math.ceil(size), y0 = Math.ceil(size * 1.5);
+    canvas.width = Math.ceil(tr.width + size * 2);
+    canvas.height = Math.ceil(size * 3);
+    ctx.font = `${size}px ${fam}`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillText(text, x0, y0);
+    const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+    // canvas pixel -> link coordinates
+    const ox = tr.left - ar.left - x0;
+    const oy = tr.top - ar.top + m.fontBoundingBoxAscent - y0;
+    const pts: number[] = [];
+    for (let y = 0; y < height; y += 2) {
+      for (let x = 0; x < width; x += 2) {
+        if (data[(y * width + x) * 4 + 3] < 60) continue;
+        pts.push(x + ox, y + oy);
+      }
+    }
+    if (!pts.length) return;
+    // The rows sit close together, so the loop keeps to its own line: it is centred on the
+    // x-height band and as tall as the line, like a quick pen circle. Ascender and descender
+    // tails may cross it; every letter body is inside, with a little air either side.
+    const xh = ctx.measureText('x').actualBoundingBoxAscent;
+    const baseline = tr.top - ar.top + m.fontBoundingBoxAscent;
+    const cy = baseline - xh * 0.55;
+    const ry = a.offsetHeight * 0.5 + 2;
+    const n = 3; // between an ellipse (2) and a rounded box: hugs wide words without ballooning
+    let minX = Infinity, maxX = -Infinity;
+    for (let i = 0; i < pts.length; i += 2) {
+      if (Math.abs(pts[i + 1] - cy) > ry * 0.8) continue;
+      minX = Math.min(minX, pts[i]);
+      maxX = Math.max(maxX, pts[i]);
+    }
+    let cx = (minX + maxX) / 2;
+    let need = (maxX - minX) / 2;
+    for (let i = 0; i < pts.length; i += 2) {
+      const v = Math.abs((pts[i + 1] - cy) / ry) ** n;
+      if (v > 0.6) continue;
+      need = Math.max(need, Math.abs(pts[i] - cx) / (1 - v) ** (1 / n));
+    }
+    let rx = need + size * 0.06 + 4;
+    // keep the loop's left side on the board (it scrolls and would clip it); offsetLeft
+    // ignores the rows' slide-in transform
+    let boardX = 0;
+    for (let el: HTMLElement | null = a; el && el !== board; el = el.offsetParent as HTMLElement | null) boardX += el.offsetLeft;
+    const minLeft = 8 - boardX;
+    const over = minLeft - (cx - rx * 1.06);
+    if (over > 0) { cx += over / 2; rx -= over / 2 / 1.06; }
+
+    // one loop and a bit, starting top-left, drifting outwards so the ends don't meet
+    const rnd = (k: number) => { const v = Math.sin((idx + 1) * 91.7 + k * 12.9) * 43758.5; return v - Math.floor(v); };
+    const start = Math.PI * (1.08 + rnd(1) * 0.12);
+    const turns = 1.07 + rnd(2) * 0.05;
+    const wob = rnd(3) * Math.PI * 2;
+    const N = 56;
+    const P: [number, number][] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const th = start + t * turns * Math.PI * 2;
+      const c = Math.cos(th), sn = Math.sin(th);
+      const k = 0.985 + 0.06 * t + 0.012 * Math.sin(th * 3 + wob);
+      P.push([cx + rx * k * Math.sign(c) * Math.abs(c) ** (2 / n), cy + ry * k * Math.sign(sn) * Math.abs(sn) ** (2 / n)]);
+    }
+    // Catmull-Rom through the points, as cubic Béziers
+    let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for (let i = 0; i < N; i++) {
+      const p0 = P[Math.max(i - 1, 0)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(i + 2, N)];
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    const pad = 6;
+    const px = P.map((p) => p[0]), py = P.map((p) => p[1]);
+    const left = Math.min(...px) - pad, top = Math.min(...py) - pad;
+    const w = Math.max(...px) + pad - left, h = Math.max(...py) + pad - top;
+    svg.setAttribute('viewBox', `${left.toFixed(1)} ${top.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+    svg.removeAttribute('preserveAspectRatio');
+    Object.assign(svg.style, { left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+    path.setAttribute('d', d);
+  };
+  const links = [...board.querySelectorAll<HTMLElement>('[data-menu-link]')];
+  const fitCircles = () => { if (!board.hidden) links.forEach(fitCircle); };
+  let fitRaf = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitCircles); });
+
+  board.addEventListener('transitionend', (e) => {
+    if (e.target === board && e.propertyName === 'clip-path' && board.classList.contains('is-open')) board.classList.add('is-settled');
+  });
+
   const open = () => {
     board.hidden = false;
+    fitCircles();
+    document.fonts?.ready.then(fitCircles);
     requestAnimationFrame(() => board.classList.add('is-open'));
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
   };
   const close = () => {
+    if (board.classList.contains('is-settled')) {
+      board.classList.remove('is-settled');
+      void board.offsetWidth; // put the clip back before animating it shut
+    }
     board.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
