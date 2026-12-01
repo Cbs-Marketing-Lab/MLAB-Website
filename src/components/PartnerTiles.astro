@@ -47,9 +47,9 @@ const wall = partners.map((name) => ({ name, file: partnerLogos[name], note: nam
 
   .tiles .add { background: transparent; border: 1px dashed rgba(0, 0, 0, 0.3); }
   .tiles .add:hover { border-color: var(--mauve); background: #fff; }
-  .add a { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: var(--mauve); }
+  .add a { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: #7a4f4e; }
   .plus { font-size: clamp(30px, 3vw, 44px); line-height: 1; }
-  .add .mono { font-size: 11px; text-align: center; }
+  .add .mono { font-size: 12px; text-align: center; }
 
   @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .note, .tile-name { display: none; } }

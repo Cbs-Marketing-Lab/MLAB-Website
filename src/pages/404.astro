@@ -1,0 +1,35 @@
+---
+// 404: wrong door. Giant number on sage, a sticky note pointing to the real doors.
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+const doors = [
+  { href: url(''), label: 'the start page' },
+  { href: url('events/'), label: 'events' },
+  { href: url('partners/'), label: 'partners' },
+  { href: url('join/'), label: 'join us' },
+];
+---
+<Base page="404" theme="sage" title="Page not found | CBS MarketingLab" description="This page does not exist. Try the start page, events, partners or join us." noindex>
+  <section class="lost">
+    <p class="num" aria-hidden="true">404</p>
+    <div class="note tape">
+      <h1>Wrong door.</h1>
+      <p class="hand">this page doesn't exist (anymore). try one of these:</p>
+      <ul>
+        {doors.map((d) => <li><a href={d.href}>{d.label} →</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; padding: 110px var(--gutter) 60px; background: var(--sage); }
+  .num { margin: 0; text-align: center; font-family: var(--f-display); font-size: min(42vw, 62svh); line-height: 0.8; color: var(--paper); white-space: nowrap; }
+  .note { position: relative; z-index: 1; align-self: flex-end; margin: -18vw 8vw 0 0; width: min(440px, 100%); background: var(--postit); padding: 30px 30px 34px; rotate: -2deg; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16); }
+  h1 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(52px, 6vw, 84px); line-height: 0.9; margin: 0; }
+  .note .hand { font-size: 30px; color: var(--aubergine); margin: 10px 0 18px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  a { font-family: var(--f-display); text-transform: uppercase; font-size: 26px; color: var(--ink); text-decoration: none; border-bottom: 2px solid currentColor; }
+  a:hover { color: var(--mauve); }
+  @media (max-width: 700px) { .num { font-size: 50vw; margin-top: 20px; } .note { align-self: center; margin: -6vw 0 0; } }
+</style>
