@@ -42,7 +42,7 @@ const tiers = [
         <p class="lede">Cases, panels and speaker events with CBS students who choose marketing on top of their degree. You bring the problem, we bring the people.</p>
         <div class="hero-cta">
           <a class="btn big-btn" href={mail}>Let's talk ↗</a>
-          <a class="btn ghost" href="#packages">See packages</a>
+          <a class="btn ghost" href="#packages">Ways to partner</a>
         </div>
       </div>
       <figure class="hero-pol tape" aria-hidden="true">
@@ -176,13 +176,13 @@ const tiers = [
   .h2 { font-size: clamp(44px, 5.4vw, 88px); }
 
   /* hero */
-  .hero { padding-block: clamp(30px, 5vw, 70px) clamp(60px, 8vw, 110px); overflow: hidden; }
+  .hero { padding-block: clamp(120px, 16vh, 170px) clamp(60px, 8vw, 110px); overflow: hidden; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
   .title { font-size: clamp(54px, 8vw, 132px); line-height: 0.86; }
   .title .line { display: block; overflow: hidden; }
   .lede { max-width: 46ch; margin-top: 26px; font-size: 19px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; align-items: center; }
-  .hero-pol { margin: 0; background: #fff; padding: 14px 14px 16px; rotate: 2.5deg; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); }
+  .hero-pol { margin: 0; max-width: 400px; justify-self: center; background: #fff; padding: 14px 14px 16px; rotate: 2.5deg; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); }
   .hero-pol img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
   .hero-pol figcaption { font-size: 30px; color: var(--mauve); margin-top: 6px; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-pol { max-width: 420px; } }

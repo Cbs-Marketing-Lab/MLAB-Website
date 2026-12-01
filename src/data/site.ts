@@ -25,10 +25,10 @@ export const gcal = (e: { title: string; place: string; blurb: string; iso?: str
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${d}/${d}&location=${encodeURIComponent(e.place)}&details=${encodeURIComponent(e.blurb)}`;
 };
 export const past: Event[] = [
-  { date: '08.10.2026', title: 'Station Community Dinner', with: 'Bold Scandinavia / NoA', place: 'Station', photo: 'dinner', tone: 'sage', blurb: 'Long tables, good food and the people behind some of Scandinavia’s boldest brands.' },
-  { date: '08.10.2026', title: 'AI in marketing', with: 'Bold Scandinavia', place: 'Station', photo: 'event-bold-talk', tone: 'paper', blurb: 'What AI actually changes for creative work, straight from the agency floor.' },
-  { date: '27.04.2026', title: 'Building brands with creative distinctiveness', with: 'Christian Langballe, Bold', place: 'Arena at Station', photo: 'poster-bold', tone: 'mauve', blurb: 'Bold’s Co-CEO & Executive Creative Director on why distinctive beats safe.' },
-  { date: '2021', title: 'Is the future plant-based?', with: 'Nielsen x Arla', place: 'CBS', photo: 'listening', tone: 'paper', blurb: 'Data meets dairy: a live case on one of food’s biggest shifts.' },
+  { date: '08.10.2026', title: 'Station Community Dinner', with: 'Bold Scandinavia / NoA', place: 'Station', photo: 'dinner', tone: 'sage', blurb: '' },
+  { date: '08.10.2026', title: 'AI in marketing', with: 'Bold Scandinavia', place: 'Station', photo: 'event-bold-talk', tone: 'paper', blurb: '' },
+  { date: '27.04.2026', title: 'Building brands with creative distinctiveness', with: 'Christian Langballe, Bold', place: 'Arena at Station', photo: 'poster-bold', tone: 'mauve', blurb: 'A talk by Bold’s Co-CEO & Executive Creative Director.' },
+  { date: '2021', title: 'Is the future plant-based?', with: 'Nielsen x Arla', place: 'CBS', photo: 'listening', tone: 'paper', blurb: '' },
   { date: '2018', title: 'The Agency', with: 'Dziobak Larp Studios', place: 'CBS', photo: 'camera', tone: 'sage', blurb: 'A reality-fiction simulation of life inside a media agency. Yes, really.' },
 ];
 
@@ -42,10 +42,10 @@ export const partners = ['Bold Scandinavia', 'NoA', "L'Oréal", 'Google x WeStar
 export const perks = ['real company cases', 'new friends', 'a CV that pops', 'citizenship point', 'a say from day one'];
 
 export const faq = [
-  { q: 'Who can apply?', a: 'Any CBS student who cares about marketing. No experience needed, curiosity is.' },
-  { q: 'When can I apply?', a: 'We recruit at the start of each semester. Follow @marketinglab so you don’t miss it.' },
-  { q: 'How much time does it take?', a: 'A few hours a week, depending on your team. Exam season is respected.' },
-  { q: 'What do I get?', a: 'Hands-on cases with real companies, a network, a student citizenship point and friends for life.' },
+  { q: 'Who can apply?', a: 'CBS students with an interest in marketing.' },
+  { q: 'When can I apply?', a: 'Open positions are posted on Instagram and LinkedIn. Follow @marketinglab so you don’t miss them.' },
+  { q: 'Which teams are there?', a: 'Partnerships, Operations, Marketing, Digital and Finance.' },
+  { q: 'What do I get?', a: 'Hands-on experience with real companies, ambitious people around you and a student citizenship point.' },
 ];
 
 export const nav = [
@@ -72,7 +72,7 @@ export const teams = ['Partnerships', 'Operations', 'Marketing', 'Digital', 'Fin
 export const vision = 'A marketing industry that learns from its next generation, not just recruits from it.';
 export const mission = 'We bring CBS students and the marketing industry together around real challenges. Our members work on the problems companies face today, and companies get fresh perspectives from the generation they want to reach.';
 export const values = [
-  { title: 'Practice over theory', text: 'Real briefs, real constraints, real feedback from the people who set them.' },
-  { title: 'Debate over consensus', text: 'Different views on one stage, because that is where good ideas get tested.' },
-  { title: 'Craft in every detail', text: 'Every event is planned and designed by us, with the same care as a real campaign.' },
+  { title: 'Practice over theory', text: '' },
+  { title: 'Debate over consensus', text: '' },
+  { title: 'Craft in every detail', text: '' },
 ];

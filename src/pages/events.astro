@@ -10,7 +10,7 @@ const eventSchema = past
   .map((e) => {
     const [d, m, y] = e.date.split('.');
     return {
-      '@context': 'https://schema.org', '@type': 'Event', name: e.title, description: e.blurb,
+      '@context': 'https://schema.org', '@type': 'Event', name: e.title, description: e.blurb || `${e.title} with ${e.with}`,
       startDate: `${y}-${m}-${d}`, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.place, address: { '@type': 'PostalAddress', addressLocality: 'Copenhagen', addressCountry: 'DK' } },
       organizer: { '@type': 'Organization', name: 'CBS MarketingLab' },
@@ -19,14 +19,14 @@ const eventSchema = past
   });
 // "Add to calendar" links for upcoming events (date as YYYY-MM-DD, time HH:MM)
 ---
-<Base page="events" theme="mist" title="Marketing events at CBS | CBS MarketingLab" description="Case nights, panel debates and speaker events at Copenhagen Business School with brands like Bold Scandinavia, Nielsen and Arla. See what is next and what we have done." schema={eventSchema}>
+<Base page="events" theme="mist" title="Marketing events at CBS | CBS MarketingLab" description="Speaker events, panel debates and community dinners at Copenhagen Business School with brands like Bold Scandinavia, Nielsen and Arla. See what is next and what we have done." schema={eventSchema}>
   <section class="wrap page-top head">
     <h1 class="page-title">
       <span class="line" data-split>Things you'll</span>
       <span class="line" data-split>regret <span class="strike">missing</span></span>
     </h1>
     <p class="hand fix" aria-hidden="true">skipping*</p>
-    <p class="lede">Talks, dinners, case nights and the occasional agency simulation. Hosted with brands that actually show up.</p>
+    <p class="lede">Talks, dinners and the occasional agency simulation, with the brands behind the work.</p>
   </section>
 
   <section class="next wrap" aria-labelledby="next-title">
@@ -62,7 +62,7 @@ const eventSchema = past
             <div class="poster-img"><img src={img(e.photo)} alt={`${e.title} with ${e.with}`} loading="lazy" /></div>
             <p class="poster-date">{e.date} · {e.place}</p>
             <h3>{e.title}</h3>
-            <p class="poster-blurb">{e.blurb}</p>
+            {e.blurb && <p class="poster-blurb">{e.blurb}</p>}
             <p class="poster-with">with {e.with}</p>
           </article>
         ))}

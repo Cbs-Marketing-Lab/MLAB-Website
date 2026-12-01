@@ -66,7 +66,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
       {values.map((v, i) => (
         <li>
           <strong>{v.title}</strong>
-          <span class="vt">{v.text}</span>
+          {v.text && <span class="vt">{v.text}</span>}
         </li>
       ))}
     </ol>
@@ -121,9 +121,9 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .h2 { font-size: clamp(48px, 7vw, 110px); margin: 0 0 36px; }
   .vals { padding-block: clamp(80px, 10vw, 140px); }
   .val-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .val-list li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
+  .val-list li { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
   .val-list li:hover { background: var(--sage-lt); padding-inline: 18px; }
-  .val-list strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 4vw, 64px); line-height: 1; }
+  .val-list strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 6.4vw, 104px); line-height: 0.95; }
   .vt { font-size: 18px; }
 
   .teams { padding-bottom: clamp(80px, 10vw, 140px); }
@@ -135,6 +135,8 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .stripes span { font-size: 16px; max-width: 18ch; }
 
   @media (max-width: 900px) {
+    .shots { row-gap: 40px; }
+    .shot .hand { font-size: 20px; line-height: 1.1; }
     .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .s4 { display: none; }
