@@ -74,7 +74,7 @@ export const teams = ['Partnerships', 'Operations', 'Marketing', 'Digital', 'Fin
 export const vision = 'A marketing industry that learns from its next generation, not just recruits from it.';
 export const mission = 'We bring CBS students and the marketing industry together around real challenges. Our members work on the problems companies face today, and companies get fresh perspectives from the generation they want to reach.';
 export const values = [
-  { title: 'Practice over theory', text: '' },
-  { title: 'Debate over consensus', text: '' },
-  { title: 'Craft in every detail', text: '' },
+  { title: 'Practice over theory', text: '', note: 'so: case work with real briefs' },
+  { title: 'Debate over consensus', text: '', note: 'so: panel debates' },
+  { title: 'Craft in every detail', text: '', note: 'so: we design every poster ourselves' },
 ];

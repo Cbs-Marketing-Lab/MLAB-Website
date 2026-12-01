@@ -1,11 +1,11 @@
 ---
-// PARTNERS: hero, logo tiles (hover fills with colour), numbers, how it works, formats, partnership levels, CTA.
+// PARTNERS: hero, logo tiles (hover fills with colour), how it works, formats, partnership levels, CTA.
 // The "Your brand" tile opens a letter that folds into an envelope and flies off, then opens the visitor's mail app.
 import Base from '../layouts/Base.astro';
 import NextUp from '../components/NextUp.astro';
 import PartnerTiles from '../components/PartnerTiles.astro';
 import logoSvg from '../assets/logo.svg?raw';
-import { partners, img, PARTNER_EMAIL, MEMBERS, teams, board, url } from '../data/site';
+import { partners, img, PARTNER_EMAIL, board, url } from '../data/site';
 const head = board.find((b) => b.key === 'partnerships')!;
 const subject = encodeURIComponent('Partnership with MarketingLab');
 const mail = `mailto:${PARTNER_EMAIL}?subject=${subject}`;
@@ -62,13 +62,6 @@ const tiers = [
     </div>
   </section>
 
-  <!-- NUMBERS STRIP -->
-  <section class="strip" aria-label="MarketingLab in numbers">
-    <dl class="wrap numbers">
-      <div><dd>{MEMBERS}</dd><dt>CBS students in the lab</dt></div>
-      <div><dd>{teams.length}</dd><dt>teams, from partnerships to digital</dt></div>
-    </dl>
-  </section>
 
   <!-- HOW IT WORKS -->
   <section class="how" aria-labelledby="how-title">
@@ -92,13 +85,13 @@ const tiers = [
       <ul class="formats">
         {formats.map((f) => (
           <li class="fmt">
-            <div class="fmt-img"><img src={img(f.photo)} alt="" loading="lazy" /></div>
+            <h3>{f.title}</h3>
             <div class="fmt-body">
-              <h3>{f.title}</h3>
-              <span class="hand tag">for {f.tag.toLowerCase()}</span>
               <p>{f.text}</p>
-              <p class="role mono">Your role: {f.role}</p>
+              <p class="role"><span class="hand">your role:</span> {f.role}</p>
             </div>
+            <span class="hand tag">for {f.tag.toLowerCase()}</span>
+            <div class="fmt-img" aria-hidden="true"><img src={img(f.photo)} alt="" loading="lazy" /></div>
           </li>
         ))}
       </ul>
@@ -230,14 +223,6 @@ const tiers = [
   .seal-logo :global(svg) { display: block; width: 100%; height: auto; }
   :global(.spark) { position: fixed; z-index: 10; width: 10px; height: 10px; margin: -5px 0 0 -5px; pointer-events: none; background: var(--postit); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 
-  /* numbers */
-  .strip { background: var(--ink); color: var(--paper); padding-block: clamp(40px, 5vw, 64px); }
-  .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block: 0; }
-  .numbers dd { margin: 0; font-family: var(--f-display); font-size: clamp(64px, 8vw, 128px); line-height: 0.85; color: var(--sage); }
-  .numbers dt { margin-top: 8px; font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .numbers div { display: flex; flex-direction: column; }
-  @media (max-width: 700px) { .numbers { grid-template-columns: 1fr; } }
-
   /* how it works: post-its */
   .how { padding-block: clamp(80px, 10vw, 140px) clamp(50px, 6vw, 80px); }
   .steps { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
@@ -249,17 +234,21 @@ const tiers = [
 
   /* formats */
   .formats-sec { padding-block: clamp(50px, 6vw, 80px) clamp(80px, 10vw, 140px); }
-  .formats { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-  .fmt { border: 2px solid var(--ink); background: #fff; display: flex; flex-direction: column; transition: translate 0.25s ease, box-shadow 0.25s ease; }
-  .fmt:hover { translate: -4px -4px; box-shadow: 8px 8px 0 var(--ink); }
-  .fmt-img { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 2px solid var(--ink); }
-  .fmt-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.4s ease, scale 0.4s ease; }
-  .fmt:hover .fmt-img img { filter: none; scale: 1.04; }
-  .fmt-body { padding: 20px 22px 24px; display: grid; gap: 8px; }
-  .tag { font-size: 30px; color: var(--mauve); }
-  .fmt h3 { font-size: clamp(34px, 3vw, 48px); }
-  .role { font-size: 12px; margin-top: 6px; color: var(--ink-soft); }
-  @media (max-width: 900px) { .formats { grid-template-columns: 1fr; } }
+  .formats { list-style: none; padding: 0; margin: clamp(36px, 5vw, 60px) 0 0; border-top: 2px solid var(--ink); }
+  .fmt { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 170px; gap: clamp(20px, 3vw, 44px); align-items: center; padding: 28px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
+  .fmt:hover { background: var(--postit); padding-inline: 18px; }
+  .fmt h3 { font-size: clamp(44px, 5.6vw, 92px); line-height: 0.92; }
+  .fmt-body { display: grid; gap: 10px; }
+  .fmt-body p { margin: 0; font-size: 17px; }
+  .role { font-size: 15px; color: var(--ink-soft); }
+  .role .hand { font-size: 26px; color: var(--mauve); }
+  .tag { font-size: clamp(28px, 2.4vw, 36px); color: var(--mauve); rotate: -4deg; text-align: center; }
+  .fmt-img { position: absolute; right: -6px; top: 50%; width: 200px; aspect-ratio: 4 / 3; translate: 0 -50%; rotate: 3deg; background: #fff; padding: 8px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); opacity: 0; scale: 0.85; pointer-events: none; transition: opacity 0.25s ease, scale 0.35s cubic-bezier(0.34, 1.4, 0.5, 1); z-index: 2; }
+  .fmt-img img { width: 100%; height: 100%; object-fit: cover; }
+  .fmt:hover .fmt-img { opacity: 1; scale: 1; }
+  .tag { transition: opacity 0.2s ease; }
+  .fmt:hover .tag { opacity: 0; }
+  @media (max-width: 900px) { .fmt { grid-template-columns: 1fr; gap: 10px; } .tag { text-align: left; } .fmt-img { display: none; } }
 
   /* packages */
   .pk-sec { padding-block: clamp(80px, 10vw, 140px); background: var(--mauve-lt); border-top: 2px solid var(--ink); }

@@ -3,6 +3,7 @@
 // a black vision band, values as big ruled rows, teams as colour stripes.
 import Base from '../layouts/Base.astro';
 import NextUp from '../components/NextUp.astro';
+import Arrow from '../components/Arrow.astro';
 import { url, img, board, MEMBERS, teams as teamNames, vision, values } from '../data/site';
 const teamLines: Record<string, string> = {
   Partnerships: 'Brings in the brands and the briefs.',
@@ -67,6 +68,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
         <li>
           <strong>{v.title}</strong>
           {v.text && <span class="vt">{v.text}</span>}
+          {v.note && <span class="hand vnote"><Arrow dir="left" />{v.note}</span>}
         </li>
       ))}
     </ol>
@@ -121,10 +123,12 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   .h2 { font-size: clamp(48px, 7vw, 110px); margin: 0 0 36px; }
   .vals { padding-block: clamp(80px, 10vw, 140px); }
   .val-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .val-list li { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
+  .val-list li { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 2px solid var(--ink); transition: background 0.2s ease, padding 0.2s ease; }
   .val-list li:hover { background: var(--sage-lt); padding-inline: 18px; }
   .val-list strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 6.4vw, 104px); line-height: 0.95; }
   .vt { font-size: 18px; }
+  .vnote { display: flex; align-items: center; gap: 10px; font-size: clamp(26px, 2.4vw, 38px); color: var(--mauve); rotate: -2deg; }
+  .vnote .h-arrow { flex: none; }
 
   .teams { padding-bottom: clamp(80px, 10vw, 140px); }
   .t-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
@@ -141,7 +145,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
     .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .s4 { display: none; }
     .col:nth-child(even) { margin-top: 40px; }
-    .val-list li { grid-template-columns: 1fr; gap: 8px; }
+    .val-list li { grid-template-columns: 1fr; gap: 6px; }
     .stripes { grid-template-columns: 1fr; height: auto; }
     .stripes li { min-height: 120px; }
     .stripes strong { position: static; writing-mode: horizontal-tb; rotate: 0deg; font-size: 44px; margin-bottom: 6px; }
