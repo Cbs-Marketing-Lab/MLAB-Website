@@ -91,7 +91,7 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
   .checklist { padding: 34px 34px 26px 54px; rotate: 1.2deg; box-shadow: 0 10px 24px rgba(32, 32, 32, 0.12); border-left: 2px solid var(--mauve-lt); }
   .cl-title { font-size: 44px; line-height: 1; margin-bottom: 8px; }
   .checklist ul { list-style: none; margin: 0; padding: 0; }
-  .checklist li { font-family: var(--f-hand); font-size-adjust: 0.4; font-size: 27px; line-height: 36px; display: flex; gap: 12px; align-items: center; }
+  .checklist li { font-family: var(--f-hand); font-size: 27px; line-height: 36px; display: flex; gap: 12px; align-items: center; }
   .box { width: 22px; height: 22px; border: 2px solid var(--ink); display: inline-grid; flex: none; }
   .box svg { fill: none; stroke: var(--sage-dk); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset 0.35s ease; overflow: visible; }
   .checklist li.is-ticked .box svg { stroke-dashoffset: 0; }
@@ -110,7 +110,7 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
   .apply-pol { grid-column: 2; grid-row: 1; margin: 60px 0 0; background: #fff; padding: 10px 10px 12px; rotate: 2deg; box-shadow: 0 10px 24px rgba(32, 32, 32, 0.12); }
   .apply-pol img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
   .apply-pol figcaption { font-size: 26px; color: var(--mauve); margin-top: 4px; }
-  @media (max-width: 1100px) { .apply { grid-template-columns: 1fr; } .apply-pol { display: none; } }
+  @media (max-width: 1100px) { .apply { grid-template-columns: minmax(0, 1fr); } .apply-pol { display: none; } }
   .paper { background: #fff; padding: clamp(26px, 4vw, 56px); box-shadow: 0 10px 24px rgba(32, 32, 32, 0.12); rotate: -0.4deg; max-width: 900px; }
   .apply-title { font-size: clamp(56px, 7vw, 110px); }
   .apply-note { font-size: 28px; color: var(--sage-dk); margin-bottom: 30px; }
@@ -118,7 +118,7 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
   .form label { display: grid; gap: 6px; }
   .form .wide, .form fieldset, .form .btn, .form .small { grid-column: 1 / -1; }
   .form .btn { justify-self: start; }
-  input, textarea { font: inherit; font-size: 17px; padding: 12px 2px; border: 0; border-bottom: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 0; }
+  input:not([type="radio"]), textarea { width: 100%; min-width: 0; font: inherit; font-size: 17px; padding: 12px 2px; border: 0; border-bottom: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 0; }
   textarea { border: 2px solid var(--ink); padding: 12px; resize: vertical; }
   input:focus, textarea:focus { outline: none; border-color: var(--sage-dk); background: rgba(144, 188, 165, 0.12); }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -146,6 +146,19 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
     .note { min-height: 0; }
     .flow-arrow { display: none; }
     .notes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    /* steps as rows: number on the left, title and line beside it */
+    .sec { margin-bottom: 30px; }
+    .flow { gap: 26px; }
+    .flow li { grid-template-columns: 64px 1fr; column-gap: 18px; row-gap: 2px; align-items: center; }
+    .circle-n { grid-row: span 2; width: 64px; height: 64px; font-size: 36px; }
+    .flow h3 { align-self: end; }
+    .flow p { align-self: start; }
+    .paper { padding: 26px 22px 28px; }
+    .apply-title { font-size: clamp(44px, 14vw, 60px); }
+    .apply-note { font-size: 24px; margin-bottom: 24px; }
+    .form { gap: 20px; }
   }
   @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } }
 </style>

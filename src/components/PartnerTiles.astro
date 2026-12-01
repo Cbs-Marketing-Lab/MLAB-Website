@@ -55,7 +55,16 @@ const wall = partners.map((name) => ({ name, file: partnerLogos[name], note: nam
   .add .mono { font-size: 12px; text-align: center; }
 
   @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .note, .tile-name { display: none; } }
+  @media (max-width: 600px) {
+    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .note, .tile-name { display: none; }
+    .tiles li { padding: 10px; }
+    .word { font-size: clamp(12px, 3.6vw, 16px); }
+    /* the "your brand" tile gets the whole last row instead of sitting alone in a corner */
+    .tiles .add { grid-column: 1 / -1; aspect-ratio: auto; min-height: 64px; }
+    .add a { grid-auto-flow: column; gap: 10px; align-items: center; }
+    .plus { font-size: 28px; }
+  }
 </style>
 
 <script>

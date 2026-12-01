@@ -64,5 +64,14 @@ const subject = encodeURIComponent('Partnership with MarketingLab');
     .cols { grid-template-columns: 1fr 1fr; }
     .bottom .copy { margin-left: 0; }
   }
-  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .cta .hand { font-size: 34px; }
+    /* Students | Follow side by side, Companies below: shorter footer, nothing cramped */
+    .cols { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+    .col:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .col { gap: 2px; }
+    .col a { font-size: 22px; padding-block: 5px; }
+    .giant { margin-top: 56px; }
+    .bottom { gap: 8px 20px; }
+  }
 </style>

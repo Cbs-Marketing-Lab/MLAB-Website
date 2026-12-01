@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
       {socials.map((s, i) => (
         <a class={`social-stamp st${i}`} href={s.href} target="_blank" rel="noopener">
           <strong>{s.name}</strong>
-          <span>{s.handle} ↗</span>
+          <span>{s.handle}&nbsp;↗</span>
         </a>
       ))}
     </div>
@@ -64,9 +64,9 @@ const year = new Date().getFullYear();
   .pc-right { position: relative; padding-left: clamp(18px, 3vw, 40px); display: grid; align-content: space-between; min-height: 340px; }
   .stamp-box { justify-self: end; display: grid; justify-items: center; gap: 4px; padding: 8px; background: #fff; border: 3px dotted var(--mauve); rotate: 2deg; font-size: 10px; }
   .postmark { position: absolute; right: 70px; top: 80px; display: flex; align-items: center; gap: 6px; color: rgba(164, 136, 136, 0.95); rotate: -2deg; }
-  .pm-box { border: 2px solid currentColor; padding: 6px 10px; font-size: 10px; line-height: 1.3; text-align: center; }
+  .pm-box { border: 2px solid currentColor; padding: 6px 10px; font-size: 11px; line-height: 1.3; text-align: center; }
   .postmark svg { width: 120px; height: 46px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .addr { font-style: normal; display: grid; font-family: var(--f-hand); font-size-adjust: 0.4; line-height: 1.05; font-size: clamp(22px, 2vw, 30px); line-height: 1.5; }
+  .addr { font-style: normal; display: grid; font-family: var(--f-hand); font-size: clamp(22px, 2vw, 30px); line-height: 1.5; }
   .addr span { border-bottom: 1px solid rgba(32, 32, 32, 0.3); }
   .addr a { color: var(--aubergine); font-size: 0.8em; word-break: break-all; }
   .stamps { display: grid; gap: 22px; }
@@ -74,7 +74,7 @@ const year = new Date().getFullYear();
   .social-stamp:hover { rotate: -1.2deg; scale: 1.05; }
   .social-stamp.st1 { background: var(--mauve); rotate: -2deg; }
   .social-stamp strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; }
-  .bottom { padding-bottom: 30px; font-size: 11px; color: rgba(252, 248, 240, 0.6); }
+  .bottom { padding-bottom: 30px; font-size: 13px; color: rgba(252, 248, 240, 0.7); }
   @media (max-width: 900px) {
     .desk, .postcard { grid-template-columns: 1fr; }
     .postcard { background-image: none; }
@@ -82,6 +82,14 @@ const year = new Date().getFullYear();
     .pc-right { padding-left: 0; padding-top: 20px; min-height: 0; gap: 20px; }
     .postmark { right: 130px; top: 10px; }
     .stamps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .desk { padding-block: 30px 56px; gap: 30px; }
+    /* postmark sits inside the card, half over the stamp like a real one */
+    .postmark { left: 0; right: auto; top: 34px; }
+    .postmark svg { width: 64px; }
+    .social-stamp { padding: 14px; }
+    .social-stamp span { font-size: 15px; overflow-wrap: anywhere; }
   }
 </style>
 

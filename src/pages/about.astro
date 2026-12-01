@@ -159,6 +159,10 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
     .t-cap { flex-direction: column; align-items: start; gap: 6px; }
     .t-cap span { text-align: left; }
   }
+  @media (max-width: 700px) {
+    /* "21 students." stays on one line down to 320px */
+    .big { font-size: clamp(50px, 16.4vw, 74px); }
+  }
 </style>
 
 <script>

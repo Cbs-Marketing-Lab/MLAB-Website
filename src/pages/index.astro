@@ -180,7 +180,18 @@ const latest = past[0];
   .door-hand { font-size: 36px; line-height: 1; }
   .door-list { font-size: 26px; line-height: 32px; }
   @media (max-width: 1000px) { .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .door-grid { grid-template-columns: 1fr; } .door { min-height: 0; margin-top: 0 !important; } }
+  @media (max-width: 560px) {
+    .hero-card { padding: 22px 22px 24px; }
+    .hero-cta { gap: 10px; }
+    .next { padding: 22px 22px 24px; }
+    .doors { padding-block: 76px 84px; }
+    .doors-title { margin-bottom: 34px; }
+    .door-grid { grid-template-columns: 1fr; gap: 22px; }
+    .door { min-height: 0; margin-top: 0 !important; padding: 22px; }
+    /* three logo stickers and the count fit on one row */
+    .stickers { gap: 6px; }
+    .stickers i, .stickers i.logo-sticker { height: 36px; padding: 0 11px; border-width: 2px; }
+  }
 </style>
 
 <script>
