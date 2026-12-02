@@ -160,7 +160,17 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
     .apply-note { font-size: 24px; margin-bottom: 24px; }
     .form { gap: 20px; }
   }
-  @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .notes { grid-template-columns: 1fr; gap: 20px; }
+    /* the + sits at the right edge instead of wrapping onto its own line */
+    .note summary { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: clamp(26px, 8.2vw, 30px); }
+    .note summary::after { content: '+'; flex: none; }
+    .note[open] summary::after { content: '−'; }
+    /* every perk on one ruled line, down to 320px */
+    .checklist { padding: 28px 18px 22px 28px; }
+    .checklist li { font-size: clamp(21px, 6.6vw, 27px); gap: 10px; white-space: nowrap; }
+    .box { width: 20px; height: 20px; }
+  }
 </style>
 
 <script>
