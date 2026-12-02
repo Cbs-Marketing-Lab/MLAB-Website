@@ -120,7 +120,7 @@ const tiers = [
       <div class="note-card">
         <p>Tell us what you want to achieve, and we come back with a concept built around it.</p>
         <a class="btn big-btn" href={mail}>Let's talk ↗</a>
-        <p class="contact-line"><strong>{head.name}</strong>, {head.role}<br /><a href={`mailto:${PARTNER_EMAIL}`}>{PARTNER_EMAIL}</a></p>
+        <p class="contact-line"><strong>{head.name}</strong>, {head.role}<br /><a href={`mailto:${PARTNER_EMAIL}`}>{PARTNER_EMAIL.split('@')[0]}@<wbr />{PARTNER_EMAIL.split('@')[1]}</a></p>
       </div>
     </div>
   </section>
@@ -275,6 +275,16 @@ const tiers = [
     .contact-line a { overflow-wrap: anywhere; }
     .hero-pol figcaption { font-size: 26px; }
     .big-btn { font-size: 15px; padding: 16px 24px; box-shadow: 5px 5px 0 var(--mauve); }
+    /* the two hero buttons share the row, or each takes a full row once they wrap */
+    .hero-cta .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+    .hero-pol figcaption { font-size: clamp(22px, 7vw, 26px); white-space: nowrap; }
+    .hero { padding-bottom: 56px; }
+    .wall-sec, .pk-sec, .cta-sec { padding-block: 64px; }
+    .how { padding-top: 64px; }
+    .formats-sec { padding-bottom: 64px; }
+    .tiers { box-shadow: 6px 6px 0 var(--ink); }
+    .fee { margin-top: 28px; }
+    .lede, .fmt-body p, .role, .step p, .tiers p, .fee, .note-card > p:first-child { text-wrap: pretty; }
   }
 </style>
 
