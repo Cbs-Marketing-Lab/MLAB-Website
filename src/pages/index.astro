@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
 import { img, url, partners, partnerLogos, past, upcoming, socials, gcal, MEMBERS } from '../data/site';
 const next = upcoming[0];
 const latest = past[0];
@@ -71,14 +72,14 @@ const latest = past[0];
         <strong>Who we are</strong>
         <span class="door-line">21 CBS students in five teams. Our vision, our values and the board.</span>
         <span class="door-num" aria-hidden="true">{MEMBERS}<span class="hand">of us</span></span>
-        <span class="door-go"><span class="go-txt">meet the lab</span> →</span>
+        <span class="door-go"><span class="go-txt">meet the lab</span> <Arrow /></span>
       </a>
       <a class="door door-events" href={url('events/')}>
         <strong>Events</strong>
         <span class="door-line">Case work, panel debates and speaker events. What's next and what we've done.</span>
         <!-- a real photo from the night (the dinner image is a cropped poster with its text cut off) -->
         <img src={img('event-bold-talk')} alt="" loading="lazy" />
-        <span class="door-go"><span class="go-txt">see all events</span> →</span>
+        <span class="door-go"><span class="go-txt">see all events</span> <Arrow /></span>
       </a>
       <a class="door door-partners" href={url('partners/')}>
         <strong>Partners</strong>
@@ -87,13 +88,13 @@ const latest = past[0];
           {['loreal', 'google', 'dept'].map((f) => <i class="logo-sticker"><img src={url(`img/partners/${f}.svg`)} alt="" class={`ls-${f}`} /></i>)}
           <i>+{partners.length - 3}</i>
         </span>
-        <span class="door-go"><span class="go-txt">partner with us</span> →</span>
+        <span class="door-go"><span class="go-txt">partner with us</span> <Arrow /></span>
       </a>
       <a class="door door-join" href={url('join/')}>
         <strong>Join us</strong>
         <span class="door-line">For students: how it works, the application and the FAQ.</span>
         <span class="door-list hand">☑ real cases<br />☑ new friends<br />☐ your name here</span>
-        <span class="door-go"><span class="go-txt">apply</span> →</span>
+        <span class="door-go"><span class="go-txt">apply</span> <Arrow /></span>
       </a>
     </div>
   </section>
@@ -206,6 +207,15 @@ const latest = past[0];
     .logo-sticker .ls-dept { height: 19px; }
     .door-join { background-image: repeating-linear-gradient(transparent 0 27px, var(--sage-xl) 27px 28px); }
     .door-list { font-size: clamp(16px, 5vw, 21px); line-height: 28px; white-space: nowrap; }
+    .door-go :global(.h-arrow) { width: 46px; }
+  }
+  /* phones: the whole start page is green, not only the first screen */
+  @media (max-width: 700px) {
+    :global(html.top-sage body) { --bg: var(--sage); }
+    :global(html.top-sage .site-footer) { border-top: 2px solid var(--ink); }
+    .door-about { background: var(--paper); }
+    .door-num { color: var(--sage-dk); }
+    .ring { color: var(--paper); }
   }
 </style>
 

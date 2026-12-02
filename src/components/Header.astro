@@ -147,10 +147,15 @@ const links = nav.filter((l) => l.key !== 'home');
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
 
   // header hides on scroll down, returns on scroll up
+  // (iOS nudges scrollY by a pixel or two as momentum settles, so small moves are ignored:
+  // otherwise the header vanished again right after scrolling back up)
   let lastY = window.scrollY;
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
-    header.classList.toggle('is-hidden', y > lastY && y > 120);
+    if (y <= 120) header.classList.remove('is-hidden');
+    else if (y - lastY > 12) header.classList.add('is-hidden');
+    else if (lastY - y > 4) header.classList.remove('is-hidden');
+    else return;
     lastY = y;
   }, { passive: true });
 
