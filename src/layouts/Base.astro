@@ -38,7 +38,8 @@ const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'CBS 
 const graph = [org, site, ...schema];
 ---
 <!doctype html>
-<html lang="en">
+<!-- on the start page the sage hero runs to the top, so the overscroll above it is sage too -->
+<html lang="en" class={page === 'home' ? 'top-sage' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

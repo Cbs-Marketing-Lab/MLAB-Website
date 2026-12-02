@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { img, url, partners, partnerLogos, past, upcoming, socials, gcal } from '../data/site';
+import { img, url, partners, partnerLogos, past, upcoming, socials, gcal, MEMBERS } from '../data/site';
 const next = upcoming[0];
 const latest = past[0];
 ---
@@ -70,13 +70,15 @@ const latest = past[0];
       <a class="door door-about" href={url('about/')}>
         <strong>Who we are</strong>
         <span class="door-line">21 CBS students in five teams. Our vision, our values and the board.</span>
-        <span class="door-go">meet the lab →</span>
+        <span class="door-num" aria-hidden="true">{MEMBERS}<span class="hand">of us</span></span>
+        <span class="door-go"><span class="go-txt">meet the lab</span> →</span>
       </a>
       <a class="door door-events" href={url('events/')}>
         <strong>Events</strong>
         <span class="door-line">Case work, panel debates and speaker events. What's next and what we've done.</span>
-        <img src={img(latest.photo)} alt="" loading="lazy" />
-        <span class="door-go">see all events →</span>
+        <!-- a real photo from the night (the dinner image is a cropped poster with its text cut off) -->
+        <img src={img('event-bold-talk')} alt="" loading="lazy" />
+        <span class="door-go"><span class="go-txt">see all events</span> →</span>
       </a>
       <a class="door door-partners" href={url('partners/')}>
         <strong>Partners</strong>
@@ -85,13 +87,13 @@ const latest = past[0];
           {['loreal', 'google', 'dept'].map((f) => <i class="logo-sticker"><img src={url(`img/partners/${f}.svg`)} alt="" class={`ls-${f}`} /></i>)}
           <i>+{partners.length - 3}</i>
         </span>
-        <span class="door-go">partner with us →</span>
+        <span class="door-go"><span class="go-txt">partner with us</span> →</span>
       </a>
       <a class="door door-join" href={url('join/')}>
         <strong>Join us</strong>
         <span class="door-line">For students: how it works, the application and the FAQ.</span>
         <span class="door-list hand">☑ real cases<br />☑ new friends<br />☐ your name here</span>
-        <span class="door-go">apply →</span>
+        <span class="door-go"><span class="go-txt">apply</span> →</span>
       </a>
     </div>
   </section>
@@ -114,9 +116,10 @@ const latest = past[0];
   .hero-pol img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
   .hero-pol figcaption { font-size: 20px; line-height: 1.1; margin-top: 6px; color: var(--sage-dk); }
   @media (max-width: 900px) {
-    .hero { min-height: 0; padding-top: calc(90px + 21vw); }
-    .hero-word { top: 90px; }
-    .hero-crew { position: relative; left: 0; bottom: 0; translate: none; width: 116%; margin-left: -8%; margin-top: -4vw; }
+    /* the sage fills the whole first screen; the word sits in the flow so it always stays right behind the crew */
+    .hero { min-height: 100vh; min-height: 100lvh; padding-top: 92px; justify-content: center; }
+    .hero-word { position: relative; top: auto; }
+    .hero-crew { position: relative; left: 0; bottom: 0; translate: none; width: 116%; margin-left: -8%; margin-top: -2.5vw; }
     .hero-card { position: relative; left: auto; bottom: auto; width: auto; margin: -40px var(--gutter) 30px; }
     .hero-pol { display: none; }
   }
@@ -179,18 +182,30 @@ const latest = past[0];
   .door-join { background: #fff repeating-linear-gradient(transparent 0 31px, var(--sage-xl) 31px 32px); rotate: 1.8deg; margin-top: 20px; border-left: 2px solid var(--mauve-lt); }
   .door-hand { font-size: 36px; line-height: 1; }
   .door-list { font-size: 26px; line-height: 32px; }
+  .door-num { display: none; }
   @media (max-width: 1000px) { .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .hero-card { padding: 22px 22px 24px; }
     .hero-cta { gap: 10px; }
     .next { padding: 22px 22px 24px; }
     .doors { padding-block: 76px 84px; }
-    .doors-title { margin-bottom: 34px; }
-    .door-grid { grid-template-columns: 1fr; gap: 22px; }
-    .door { min-height: 0; margin-top: 0 !important; padding: 22px; }
-    /* three logo stickers and the count fit on one row */
-    .stickers { gap: 6px; }
-    .stickers i, .stickers i.logo-sticker { height: 36px; padding: 0 11px; border-width: 2px; }
+    .doors-title { font-size: clamp(48px, 16vw, 72px); margin-bottom: 30px; }
+    /* doors as a 2 x 2 board of tiles: title, one picture, arrow. The whole tile is the link. */
+    .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .door { display: flex; flex-direction: column; gap: 12px; min-height: 0; margin-top: 0 !important; padding: 16px 14px 12px; }
+    .door strong { font-size: clamp(26px, 8.2vw, 36px); }
+    .door-line, .go-txt { display: none; }
+    .door-go { display: block; align-self: flex-end; border: 0; font-family: var(--f-body); font-size: 26px; line-height: 1; }
+    .door-num { display: flex; align-items: flex-end; gap: 6px; font-family: var(--f-display); font-size: clamp(72px, 24vw, 104px); line-height: 0.78; color: var(--paper); }
+    .door-num .hand { font-size: 26px; color: var(--ink); rotate: -4deg; margin-bottom: 2px; white-space: nowrap; }
+    .door-events img { width: 100%; aspect-ratio: 4 / 3; }
+    .stickers { gap: 6px 4px; }
+    .stickers i, .stickers i.logo-sticker { height: 30px; padding: 0 9px; border-width: 2px; font-size: 14px; }
+    .logo-sticker img { height: 11px; }
+    .logo-sticker .ls-google { height: 13px; }
+    .logo-sticker .ls-dept { height: 19px; }
+    .door-join { background-image: repeating-linear-gradient(transparent 0 27px, var(--sage-xl) 27px 28px); }
+    .door-list { font-size: clamp(16px, 5vw, 21px); line-height: 28px; white-space: nowrap; }
   }
 </style>
 
