@@ -159,7 +159,7 @@ const links = nav.filter((l) => l.key !== 'home');
     lastY = y;
   }, { passive: true });
 
-  // Draw each hover loop around the word's real ink. Allison's swashes sit far outside its
+  // Draw each hover loop around the word's real ink. the script font's swashes can sit outside its
   // em box, so we render the word to a canvas, find the inked pixels, and size a hand-drawn
   // superellipse around them.
   const canvas = document.createElement('canvas');

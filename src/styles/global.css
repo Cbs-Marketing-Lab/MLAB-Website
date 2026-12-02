@@ -2,25 +2,24 @@
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
 
-/* Allison (stand-in for The Artist Script) has a tiny x-height. It is scaled up in the font itself
-   (size-adjust) rather than with font-size-adjust, which browsers measure differently: Chrome drew
-   the same 22px text at 1.8x on one page and 3.3x on the next. Same scale everywhere now. */
+/* Caveat (readable stand-in for The Artist Script, chosen by Eric 2026-12-02). size-adjust keeps it at
+   the visual size the site was laid out for; set in the font itself so every browser scales it alike. */
 @font-face {
-  font-family: 'Allison';
+  font-family: 'Caveat Hand';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  size-adjust: 182%;
-  src: url('../assets/fonts/allison-latin-ext-400-normal.woff2') format('woff2');
+  size-adjust: 118%;
+  src: url('../assets/fonts/caveat-latin-ext-400-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Allison';
+  font-family: 'Caveat Hand';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  size-adjust: 182%;
-  src: url('../assets/fonts/allison-latin-400-normal.woff2') format('woff2');
+  size-adjust: 118%;
+  src: url('../assets/fonts/caveat-latin-400-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -41,11 +40,11 @@
   --postit: #e2e39a;    /* light moss, for notes */
   --tape: rgba(232, 222, 196, 0.85);
 
-  /* Squada One = display, Helvetica World = body, Anca Coder -> Space Mono stand-in, The Artist Script -> Allison stand-in */
+  /* Squada One = display, Helvetica World = body, Anca Coder -> Space Mono stand-in, The Artist Script -> Caveat stand-in */
   --f-display: 'Squada One', 'Arial Narrow', sans-serif;
   --f-body: 'Helvetica World', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --f-mono: 'Space Mono', ui-monospace, monospace;
-  --f-hand: 'Allison', 'Segoe Script', cursive;
+  --f-hand: 'Caveat Hand', 'Segoe Print', cursive;
 
   --bg: var(--paper);
   --fg: var(--ink);
