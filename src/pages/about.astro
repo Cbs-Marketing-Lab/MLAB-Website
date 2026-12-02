@@ -162,6 +162,21 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   @media (max-width: 700px) {
     /* "21 students." stays on one line down to 320px */
     .big { font-size: clamp(50px, 16.4vw, 74px); }
+    /* board: a straight 2 x 3 grid, names on the same line in each row */
+    .cols { column-gap: 14px; row-gap: 30px; }
+    .col:nth-child(even) { margin-top: 0; }
+    .pic { margin-bottom: 10px; }
+    /* collage: the dinner poster (text cut off) makes way for the board photo */
+    .s2 { display: none; }
+    .s4 { display: block; rotate: 1deg; translate: 0 -18px; }
+    .s4 .hand { display: none; } /* only four of the six are in that photo */
+    .s3::before { content: ''; position: absolute; z-index: 2; top: -12px; left: 50%; width: 80px; height: 24px; translate: -50% 0; rotate: 3deg; background: var(--tape); }
+    .vnote, .t-cap span { text-wrap: balance; }
+    .vals { padding-block: 64px 70px; }
+    .h2 { margin-bottom: 28px; }
+    .t-head { margin-bottom: 26px; }
+    .t-cap { padding: 16px 18px 18px; }
+    .t-cap span { max-width: none; }
   }
 </style>
 
@@ -170,7 +185,10 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   splitLines();
   if (!reduce) {
     gsap.from('[data-col] .pic', { clipPath: 'inset(100% 0 0 0)', duration: 1.1, stagger: 0.1, delay: 0.35, ease: 'power4.out' });
-    gsap.to('.hero .col:nth-child(even)', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hero .cols', start: 'top 80%', end: 'bottom top', scrub: true } });
+    // staggered columns drift on wide screens only; on phones the board is a straight grid
+    gsap.matchMedia().add('(min-width: 701px)', () => {
+      gsap.to('.hero .col:nth-child(even)', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hero .cols', start: 'top 80%', end: 'bottom top', scrub: true } });
+    });
     gsap.from('[data-team] .t-pic', { clipPath: 'inset(100% 0 0 0)', duration: 1, stagger: 0.08, ease: 'power4.out', scrollTrigger: { trigger: '.team-grid', start: 'top 80%' } });
   }
   allBasics();
