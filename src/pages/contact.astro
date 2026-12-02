@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
           <span>CBS MarketingLab</span>
           <span>Solbjerg Plads 3</span>
           <span>2000 Frederiksberg</span>
-          <span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+          <span><a href={`mailto:${EMAIL}`}>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</a></span>
         </address>
       </div>
     </div>
@@ -88,9 +88,15 @@ const year = new Date().getFullYear();
     /* postmark sits inside the card, half over the stamp like a real one */
     .postmark { left: 0; right: auto; top: 34px; }
     .postmark svg { width: 64px; }
+    /* the postmark is stamped on top of the stamp, so its text is never hidden under it */
+    .postmark { z-index: 1; }
+    /* a long email breaks after the @, not mid-word */
+    .addr a { word-break: normal; }
     .social-stamp { padding: 14px; }
     .social-stamp span { font-size: 15px; overflow-wrap: anywhere; }
   }
+  /* email stays on one line down to 320px */
+  @media (max-width: 360px) { .addr a { font-size: 0.76em; } }
 </style>
 
 <script>
