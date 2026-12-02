@@ -116,10 +116,7 @@ const eventSchema = past
     .poster-img img { filter: grayscale(1); }
     .ticket { grid-template-columns: 60px 1fr; }
     .wall-pin { padding-block: 56px 0; }
-    /* equal-height posters: the spare room sits inside the short ones, not as a gap under the reel */
-    .track { padding-bottom: 30px; align-items: stretch; }
-    .poster { display: flex; flex-direction: column; }
-    .poster-with { margin-top: auto; padding-top: 10px; }
+    .track { padding-bottom: 30px; }
     .end { align-self: center; }
     .footnote { padding-top: 10px; padding-bottom: 48px; }
   }
@@ -128,6 +125,9 @@ const eventSchema = past
     .ticket { grid-template-columns: 46px 1fr; }
     .stub { font-size: 13px; }
     .ticket-body { padding: 24px 20px 26px; }
+    /* one poster in full with the next peeking in, so the reel reads as swipeable */
+    .poster { width: min(74vw, 300px); }
+    .track { gap: 22px; }
   }
 </style>
 
