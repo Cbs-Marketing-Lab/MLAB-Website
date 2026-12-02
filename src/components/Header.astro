@@ -112,7 +112,6 @@ const links = nav.filter((l) => l.key !== 'home');
   /* fallback box; the script below redraws each loop around the word's actual ink */
   .wb-circle { position: absolute; left: -16%; top: -18%; width: 132%; height: 150%; overflow: visible; fill: none; stroke: var(--mauve); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0.18s ease-in; pointer-events: none; }
   .whiteboard li a:hover .wb-circle, .whiteboard li a:focus-visible .wb-circle { stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s cubic-bezier(0.35, 0.3, 0.2, 1); }
-  .whiteboard li.is-current .wb-circle { stroke-dashoffset: 0; stroke: var(--sage-dk); }
   .wb-note { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(20px, 2.4vw, 28px); color: var(--ink-soft); line-height: 1; }
   .wb-ticket {
     position: absolute;
@@ -154,7 +153,7 @@ const links = nav.filter((l) => l.key !== 'home');
     lastY = y;
   }, { passive: true });
 
-  // Draw each hover loop around the word's real ink. Allison's swashes sit far outside its
+  // Draw each hover loop around the word's real ink. script swashes can sit outside its
   // em box, so we render the word to a canvas, find the inked pixels, and size a hand-drawn
   // superellipse around them.
   const canvas = document.createElement('canvas');
