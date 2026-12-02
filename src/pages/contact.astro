@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
         <form class="msg" data-msg>
           <label><span class="visually-hidden">Your message</span><textarea name="msg" rows="7" required placeholder="Dear MarketingLab, ..."></textarea></label>
           <label><span class="visually-hidden">Your name</span><input name="name" required placeholder="Love, (your name)" /></label>
-          <button class="btn" type="submit">Post it ↗</button>
+          <button class="btn" type="submit">Post it ↗︎</button>
         </form>
       </div>
       <div class="pc-right">
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
       {socials.map((s, i) => (
         <a class={`social-stamp st${i}`} href={s.href} target="_blank" rel="noopener">
           <strong>{s.name}</strong>
-          <span>{s.handle}&nbsp;↗</span>
+          <span>{s.handle}&nbsp;↗︎</span>
         </a>
       ))}
     </div>

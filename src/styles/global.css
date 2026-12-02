@@ -54,7 +54,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; font-variant-emoji: text; } /* arrows like ↗ stay text, never iOS emoji */
 body {
   margin: 0;
   background: var(--bg);

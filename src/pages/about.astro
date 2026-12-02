@@ -40,7 +40,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
           </div>
           <strong>{b.name}</strong>
           <span>{b.role}</span>
-          {b.linkedin && <a href={b.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>}
+          {b.linkedin && <a href={b.linkedin} target="_blank" rel="noopener">LinkedIn ↗︎</a>}
         </li>
       ))}
     </ul>
@@ -77,7 +77,7 @@ const stripe = ['var(--sage-dk)', 'var(--mauve)', 'var(--moss)', 'var(--aubergin
   <section class="teams" aria-labelledby="t-title">
     <div class="wrap t-head">
       <h2 id="t-title" class="h2">Five teams</h2>
-      <a class="btn" href={url('join/')}>Join one ↗</a>
+      <a class="btn" href={url('join/')}>Join one ↗︎</a>
     </div>
     <ul class="wrap team-grid">
       {teamNames.map((name, i) => (
