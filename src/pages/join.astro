@@ -160,7 +160,16 @@ const faqSchema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainE
     .apply-note { font-size: 24px; margin-bottom: 24px; }
     .form { gap: 20px; }
   }
-  @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .notes { grid-template-columns: 1fr; }
+    /* same big full-width notes; the + sits in the top corner instead of under the text, perks wrap evenly */
+    .note { position: relative; padding-right: 34px; }
+    .note summary { font-size: clamp(27px, 8.6vw, 30px); }
+    .note summary::after { position: absolute; right: 12px; top: 20px; }
+    .checklist { padding-left: 34px; }
+    .checklist li { align-items: flex-start; text-wrap: balance; }
+    .checklist li .box { margin-top: 7px; }
+  }
 </style>
 
 <script>
